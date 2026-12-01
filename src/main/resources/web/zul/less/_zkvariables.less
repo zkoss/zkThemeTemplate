@@ -1,30 +1,21 @@
-// Global Variables
-// -------------------------------------
 @themeProfile:                 "default";
 @themePalette:                 "iceblue";
-// Typography
-// -------------------------------------
 @baseFontSize:                 var(--zk-base-font-size);
 @baseTitleFontFamily:          var(--zk-base-title-font-family);
 @baseContentFontFamily:        var(--zk-base-content-font-family);
 @baseLineHeight:               var(--zk-base-line-height);
 
-// Component height
 @baseHeight:                   var(--zk-base-height);
 @baseIconHeight:               var(--zk-base-icon-height);
 @baseButtonHeight:             var(--zk-base-button-height);
 @baseBarHeight:                var(--zk-base-bar-height);
 @baseTitleHeight:              var(--zk-base-title-height);
 
-// Component width
 @baseWidth:                    var(--zk-base-width);
 @baseIconWidth:                var(--zk-base-icon-width);
 @baseButtonWidth:              var(--zk-base-button-width);
 @baseBarWidth:                 var(--zk-base-bar-width);
 
-// -------------------------------------
-// Component sizing
-// -------------------------------------
 @fontSizeXLarge:               var(--zk-font-size-x-large);
 @fontSizeLarge:                var(--zk-font-size-large);
 @fontSizeMedium:               var(--zk-font-size-medium);
@@ -35,10 +26,6 @@
 @borderRadiusLarge:            var(--zk-border-radius-large);
 @borderRadiusSmall:            var(--zk-border-radius-small);
 
-// -------------------------------------
-// Component Basic Coloring
-// -------------------------------------
-// Font color
 @textColorDefault:             var(--zk-text-color-default);
 @textColorLight:               var(--zk-text-color-light);
 @textColorLighter:             var(--zk-text-color-lighter);
@@ -60,22 +47,14 @@
 
 @baseTextColor:                var(--zk-base-text-color);
 
-// Border color
 @baseBorderColor:              var(--zk-base-border-color);
 
-// Background color
 @baseBackgroundColor:          var(--zk-base-background-color);
 
-// -------------------------------------
-// Icon font color (used for font-awesome)
-// -------------------------------------
 @iconColor:                    var(--zk-icon-color);
 @iconHoverColor:               var(--zk-icon-hover-color);
 @iconDisabledColor:            var(--zk-icon-disabled-color);
 
-// -------------------------------------
-// Mesh Table (used for grid, listbox, tree, biglistbox)
-// -------------------------------------
 @meshAutoPagingRowHeight:      var(--zk-mesh-auto-paging-row-height);
 @meshAutoPagingRowPadding:     var(--zk-mesh-auto-paging-row-padding);
 @meshAutoPagingRowLineHeight:  var(--zk-mesh-auto-paging-row-line-height);
@@ -121,69 +100,51 @@
 @meshTitleFocusBoxShadow:      var(--zk-mesh-title-focus-box-shadow);
 @meshCellFocusBoxShadow:       var(--zk-mesh-cell-focus-box-shadow);
 
-// -------------------------------------
-// Component State
-// -------------------------------------
-// Active
 @activeColor:                  var(--zk-active-color);
 @activeBorderColor:            var(--zk-active-border-color);
 @activeBackgroundColor:        var(--zk-active-background-color);
 @activeGradientStart:          var(--zk-active-gradient-start);
 @activeGradientEnd:            var(--zk-active-gradient-end);
 
-// Focus
 @focusColor:                   var(--zk-focus-color);
 @focusBorderColor:             var(--zk-focus-border-color);
 @focusBackgroundColor:         var(--zk-focus-background-color);
 @focusGradientStart:           var(--zk-focus-gradient-start);
 @focusGradientEnd:             var(--zk-focus-gradient-end);
 
-// Hover
 @hoverColor:                   var(--zk-hover-color);
 @hoverBorderColor:             var(--zk-hover-border-color);
 @hoverBackgroundColor:         var(--zk-hover-background-color);
 @hoverGradientStart:           var(--zk-hover-gradient-start);
 @hoverGradientEnd:             var(--zk-hover-gradient-end);
 
-// Disabled
 @disabledColor:                var(--zk-disabled-color);
 @disabledBackgroundColor:      var(--zk-disabled-background-color);
 @disabledOpacity:              var(--zk-disabled-opacity);
 
-// Invalid
 @invalidBorderColor:           var(--zk-invalid-border-color);
 
-// Read-only
 @readonlyBorderColor:          var(--zk-readonly-border-color);
 @readonlyBackgroundColor:      var(--zk-readonly-background-color);
 
-// Selected (used on listbox, tree, comboitem)
 @selectedColor:                var(--zk-selected-color);
 @selectedBorderColor:          var(--zk-selected-border-color);
 @selectedBackgroundColor:      var(--zk-selected-background-color);
 
-// Selected Hover (used on listbox, tree, comboitem)
 @selectedHoverColor:           var(--zk-selected-hover-color);
 @selectedHoverBorderColor:     var(--zk-selected-hover-border-color);
 @selectedHoverBackgroundColor: var(--zk-selected-hover-background-color);
 
-// Selected Focus (used on listbox, tree, comboitem)
 @selectedFocusColor:           var(--zk-selected-focus-color);
 @selectedFocusBorderColor:     var(--zk-selected-focus-border-color);
 @selectedFocusBackgroundColor: var(--zk-selected-focus-background-color);
 
-// Checked (used on menuitem, listbox, tree, toolbarbutton)
 @checkedIconSize:              var(--zk-checked-icon-size);
 @checkedAccentColor:           var(--zk-checked-accent-color);
 @checkedBorderColor:           var(--zk-checked-border-color);
 @checkedBackgroundColor:       var(--zk-checked-background-color);
-// the tick drawn on top of @checkedAccentColor, not a surface
 @checkedIconColor:             var(--zk-checked-icon-color);
 
-// -------------------------------------
-// Component independent variables
-// -------------------------------------
-// Container (Window, Panel)
 @containerBackgroundColor:     var(--zk-container-background-color);
 @containerPadding:             var(--zk-container-padding);
 @containerBorderColor:         var(--zk-container-border-color);
@@ -195,13 +156,10 @@
 @containerButtonSize:          var(--zk-container-button-size);
 @containerButtonColors:        var(--zk-container-button-color), var(--zk-container-button-hover-color);
 @containerButtonPadding:       var(--zk-container-button-padding);
-// Panel
 @panelHeaderPadding:           var(--zk-panel-header-padding);
 @panelMoveBlockBorderColor:    var(--zk-panel-move-block-border-color);
-// Window
 @windowHeaderPadding:          var(--zk-window-header-padding);
 @windowGhostHeaderPadding:     var(--zk-window-ghost-header-padding);
-// Messagebox
 @messageboxPaddingHorizontal:  var(--zk-messagebox-padding-horizontal);
 @messageboxPadding:            var(--zk-messagebox-padding);
 @messageboxWindowPadding:      var(--zk-messagebox-window-padding);
@@ -213,7 +171,6 @@
 @messageboxIconMarginLeft:     var(--zk-messagebox-icon-margin-left);
 @messageboxIconSize:           var(--zk-messagebox-icon-size);
 
-// Borderlayout
 @borderlayoutHeaderFontSize:   var(--zk-borderlayout-header-font-size);
 @borderlayoutHeaderHeight:     var(--zk-borderlayout-header-height);
 @borderlayoutHeaderPadding:    var(--zk-borderlayout-header-padding);
@@ -230,14 +187,12 @@
 @borderlayoutIconPositionRight: var(--zk-borderlayout-icon-position-right);
 
 
-// Caption
 @captionFontSize:              var(--zk-caption-font-size);
 @captionElementsMargin:        var(--zk-caption-elements-margin);
 @captionButtonPadding:         var(--zk-caption-button-padding);
 @captionImageMaxSize:          var(--zk-caption-image-max-size);
 @captionButtonFontSize:        var(--zk-caption-button-font-size);
 
-// Groupbox
 @groupboxHeaderFontSize:       var(--zk-groupbox-header-font-size);
 @groupboxHeaderColor:          var(--zk-groupbox-header-color);
 @groupboxContentPadding:       var(--zk-groupbox-content-padding);
@@ -248,14 +203,12 @@
 @groupboxFocusBoxShadow:       var(--zk-groupbox-focus-box-shadow);
 @groupboxFocusBorderRadius:    var(--zk-groupbox-focus-border-radius);
 
-// Toolbar
 @toolbarHorizontalPadding:     var(--zk-toolbar-horizontal-padding);
 @toolbarPadding:               var(--zk-toolbar-padding);
 @toolbarButtonsSpacing:        var(--zk-toolbar-buttons-spacing);
 @toolbarInTabboxMinHeight:     var(--zk-toolbar-in-tabbox-min-height);
 @toolbarOverflowpopupButtonSize: var(--zk-toolbar-overflowpopup-button-size);
 
-// Input (used for textbox, intbox, spinner, ...)
 @inputFontSize:                var(--zk-input-font-size);
 @inputBorderColor:             var(--zk-input-border-color);
 @inputBorderRadius:            var(--zk-input-border-radius);
@@ -273,7 +226,6 @@
 @inputReadonlyBackgroundColor: var(--zk-input-readonly-background-color);
 @inputLineHeight:              var(--zk-input-line-height);
 
-// Checkbox/Radio
 @checkboxSize:                 var(--zk-checkbox-size);
 @checkboxMargin:               var(--zk-checkbox-margin);
 @checkboxHoverBorderColor:     var(--zk-checkbox-hover-border-color);
@@ -288,7 +240,6 @@
 @checkboxSwitchOffsetBottom:   var(--zk-checkbox-switch-offset-bottom);
 @checkboxToggleSize:           var(--zk-checkbox-toggle-size);
 
-// Button (used for button, combobutton)
 @buttonFontSize:               var(--zk-button-font-size);
 @buttonPadding:                var(--zk-button-padding);
 @buttonColor:                  var(--zk-button-color);
@@ -310,7 +261,6 @@
 @buttonDisabledBorderColor:    var(--zk-button-disabled-border-color);
 @buttonSeparatorBorderColor:   var(--zk-button-separator-border-color);
 @buttonDisabledSeparatorBorderColor: var(--zk-button-disabled-separator-border-color);
-// Toolbar button
 @toolbarButtonFontSize:        var(--zk-toolbar-button-font-size);
 @toolbarButtonPadding:         var(--zk-toolbar-button-padding);
 @toolbarButtonColor:           var(--zk-toolbar-button-color);
@@ -329,14 +279,12 @@
 @toolbarButtonDisabledColor:   var(--zk-toolbar-button-disabled-color);
 @toolbarButtonDisabledBorderColor: var(--zk-toolbar-button-disabled-border-color);
 @toolbarButtonDisabledBackgroundColor: var(--zk-toolbar-button-disabled-background-color);
-// Combobutton
 @combobuttonPadding:           var(--zk-combobutton-padding);
 @combobuttonButtonWidth:       var(--zk-combobutton-button-width);
 @combobuttonButtonIconLeft:    var(--zk-combobutton-button-icon-left);
 @combobuttonToolbarFontSize:   var(--zk-combobutton-toolbar-font-size);
 @combobuttonToolbarPadding:    var(--zk-combobutton-toolbar-padding);
 
-// ComboInput (combobox, datebox, bandbox, timebox, spinner...)
 @comboButtonIconSize:          var(--zk-combo-button-icon-size);
 @comboButtonIconSizeLarge:     var(--zk-combo-button-icon-size-large);
 @comboButtonPadding:           var(--zk-combo-button-padding);
@@ -366,7 +314,6 @@
 @comboitemEmptyHeight:         var(--zk-comboitem-empty-height);
 @comboitemInnerFontSize:       var(--zk-comboitem-inner-font-size);
 
-// Timepicker
 @timepickerButtonWidth:        var(--zk-timepicker-button-width);
 @timepickerHeight:             var(--zk-timepicker-height);
 @timepickerLineHeight:         var(--zk-timepicker-line-height);
@@ -374,7 +321,6 @@
 @timepickerButtonPadding:      var(--zk-timepicker-button-padding);
 @timepickerPopupPadding:       var(--zk-timepicker-popup-padding);
 
-// colorbox
 @colorboxButtonFontSize:       var(--zk-colorbox-button-font-size);
 @colorboxWidth:                var(--zk-colorbox-width);
 @colorboxHeight:               var(--zk-colorbox-height);
@@ -421,7 +367,6 @@
 @pickericonPositionTopLeft:    var(--zk-pickericon-position-top-left);
 
 
-// mask and loading
 @maskBackgroundColor:          var(--zk-mask-background-color);
 @loadingBackgroundColor:       var(--zk-loading-background-color);
 @loadingTextColor:             var(--zk-loading-text-color);
@@ -434,7 +379,6 @@
 @loadingIconSize:              var(--zk-loading-icon-size);
 @loadingIconMarginBottom:      var(--zk-loading-icon-margin-bottom);
 
-// scrollbar
 @scrollbarSize:                var(--zk-scrollbar-size);
 @scrollbarEmbeddedSize:        var(--zk-scrollbar-embedded-size);
 @scrollbarBarSize:             var(--zk-scrollbar-bar-size);
@@ -450,7 +394,6 @@
 @scrollbarButtonColor:         var(--zk-scrollbar-button-color);
 @scrollbarButtonHoverColor:    var(--zk-scrollbar-button-hover-color);
 
-// drag and drop
 @dragColor:                    var(--zk-drag-color);
 @dragBackgroundColor:          var(--zk-drag-background-color);
 @dragHoverBackgroundColor:     var(--zk-drag-hover-background-color);
@@ -465,7 +408,6 @@
 @dropIconSize:                 var(--zk-drop-icon-size);
 @dropIconVerticalAlign:        var(--zk-drop-icon-vertical-align);
 
-// splitter (hbox, vbox, borderlayout)
 @splitterSize:                 var(--zk-splitter-size);
 @splitterBorderColor:          var(--zk-splitter-border-color);
 @splitterBackgroundColor:      var(--zk-splitter-background-color);
@@ -474,7 +416,6 @@
 @splitterButtonTextColors:     var(--zk-splitter-button-text-color), var(--zk-splitter-button-text-hover-color);
 @splitterDragBackgroundColor:  var(--zk-splitter-drag-background-color);
 
-// calendar
 @calendarBackgroundColor:      var(--zk-calendar-background-color);
 @calendarTodayColor:           var(--zk-calendar-today-color);
 @calendarTitleColor:           var(--zk-calendar-title-color);
@@ -504,20 +445,17 @@
 @calendarLeftRightPosition:    var(--zk-calendar-left-right-position);
 @calendarTodayMarginTop:       var(--zk-calendar-today-margin-top);
 
-// fileupload
 @fileuploadFontFamily:         var(--zk-fileupload-font-family);
 @fileuploadBackgroundColor:    var(--zk-fileupload-background-color);
 @fileuploadBorderColor:        var(--zk-fileupload-border-color);
 @fileuploadColor:              var(--zk-fileupload-color);
 @fileuploadCancelColor:        var(--zk-fileupload-cancel-color);
 
-// popup
 @basePopupZIndex:              var(--zk-base-popup-z-index);
 @popupPadding:                 var(--zk-popup-padding);
 @popupBorderColor:             var(--zk-popup-border-color);
 @popupBackgroundColor:         var(--zk-popup-background-color);
 
-// paging
 @pagingColor:                  var(--zk-paging-color);
 @pagingHeight:                 var(--zk-paging-height);
 @pagingBorderColor:            var(--zk-paging-border-color);
@@ -541,7 +479,6 @@
 @pagingInputPadding:           var(--zk-paging-input-padding);
 @pagingOsButtonPadding:        var(--zk-paging-os-button-padding);
 
-// slider
 @sliderAreaSize:               var(--zk-slider-area-size);
 @sliderBackgroundColor:        var(--zk-slider-background-color);
 @sliderAreaBackgroundColor:    var(--zk-slider-area-background-color);
@@ -552,11 +489,9 @@
 @sliderTicks:                  '~./zul/img/slider/scale-ticks.png';
 @sliderPopupFontSize:          var(--zk-slider-popup-font-size);
 
-// tooltip (used in slider, fisheyebar)
 @tooltipColor:                 var(--zk-tooltip-color);
 @tooltipBackgroundColor:       var(--zk-tooltip-background-color);
 
-// errorbox (input constraint)
 @errorboxColor:                var(--zk-errorbox-color);
 @errorboxBorderColor:          var(--zk-errorbox-border-color);
 @errorboxBackgroundColor:      var(--zk-errorbox-background-color);
@@ -565,7 +500,6 @@
 @errorboxUpIconPositionTop:    var(--zk-errorbox-up-icon-position-top);
 @errorboxContentPadding:       var(--zk-errorbox-content-padding);
 
-// error (ZK JavaScript debug box)
 @errorPadding:                 var(--zk-error-padding);
 @errorMessageContentPadding:   var(--zk-error-message-content-padding);
 @errorButtonFontSize:          var(--zk-error-button-font-size);
@@ -574,7 +508,6 @@
 @errorButtonSize:              var(--zk-error-button-size);
 @errorButtonMarginLeft:        var(--zk-error-button-margin-left);
 
-// notification
 @notificationInfoColor:        var(--zk-notification-info-color);
 @notificationWarningColor:     var(--zk-notification-warning-color);
 @notificationErrorColor:       var(--zk-notification-error-color);
@@ -590,9 +523,6 @@
 @notificationCloseFontSize:    var(--zk-notification-close-font-size);
 @notificationCloseIconSize:    var(--zk-notification-close-icon-size);
 
-// severity (shared status palette — used by Badge/Chip/Confirmpopup, Ant Design)
-// `*AccentColor` is the solid tone (Badge indicator fill, Confirmpopup icon); the
-// `*BackgroundColor`/`*BorderColor`/`*TextColor` trio is the light "tag" tone (Chip).
 @severityInfoAccentColor:      var(--zk-severity-info-accent-color);
 @severitySuccessAccentColor:   var(--zk-severity-success-accent-color);
 @severityWarningAccentColor:   var(--zk-severity-warning-accent-color);
@@ -614,17 +544,14 @@
 @severityErrorTextColor:       var(--zk-severity-error-text-color);
 @severityNeutralTextColor:     var(--zk-severity-neutral-text-color);
 
-// progressmeter
 @progressmeterBorderColor:     var(--zk-progressmeter-border-color);
 @progressmeterBackgroundColor: var(--zk-progressmeter-background-color);
 @progressmeterBackgroundImage: '~./zul/img/misc/prgmeter-anim.gif';
 
-// loadingbar
 @loadingbarColor:              var(--zk-loadingbar-color);
 @loadingbarSecondaryColor:     var(--zk-loadingbar-secondary-color);
 @loadingbarHeight:             var(--zk-loadingbar-height);
 
-// tabbox
 @tabboxBackgroundColor:        var(--zk-tabbox-background-color);
 @tabboxIconPadding:            var(--zk-tabbox-icon-padding);
 @tabboxIconVerticalPadding:    var(--zk-tabbox-icon-vertical-padding);
@@ -654,7 +581,6 @@
 @tabboxScrollIconColor:        var(--zk-tabbox-scroll-icon-color);
 @tabboxScrollIconHoverColor:   var(--zk-tabbox-scroll-icon-hover-color);
 
-// menu
 @menuBackgroundColor:          var(--zk-menu-background-color);
 @menuItemColor:                var(--zk-menu-item-color);
 @menuItemBackgroundColor:      var(--zk-menu-item-background-color);
@@ -692,7 +618,6 @@
 @menuPopupItemIconPositionTop: var(--zk-menu-popup-item-icon-position-top);
 @menuPopupItemIconPositionLeft: var(--zk-menu-popup-item-icon-position-left);
 
-// navbar
 @navImageSize:                 var(--zk-nav-image-size);
 @navColor:                     var(--zk-nav-color);
 @navHoverColor:                var(--zk-nav-hover-color);
@@ -727,7 +652,6 @@
 @navitemFocusBoxShadowColor:     var(--zk-navitem-focus-box-shadow-color);
 @navitemFocusBoxShadow:          var(--zk-navitem-focus-box-shadow);
 
-// chosenbox
 @chosenboxIconSize:            var(--zk-chosenbox-icon-size);
 @chosenboxItemSize:            var(--zk-chosenbox-item-size);
 @chosenboxItemColor:           var(--zk-chosenbox-item-color);
@@ -755,7 +679,6 @@
 @chosenboxOptionPadding:       var(--zk-chosenbox-option-padding);
 @chosenboxOptionMinHeight:     var(--zk-chosenbox-option-min-height);
 
-// biglistbox
 @biglistboxFrozenBackgroundColor:   var(--zk-biglistbox-frozen-background-color);
 @biglistboxFrozenGhostBackgroundColor: var(--zk-biglistbox-frozen-ghost-background-color);
 @biglistboxScrollBarBorderColor: var(--zk-biglistbox-scrollbar-border-color);
@@ -784,7 +707,6 @@
 @biglistboxWscrollButtonUpHoverPositionTop: var(--zk-biglistbox-wscroll-button-up-hover-position-top);
 @biglistboxWscrollHorizontalPosWidth: var(--zk-biglistbox-wscroll-horizontal-pos-width);
 
-// rating
 @ratingIcon:                   var(--zk-rating-icon);
 @ratingIconSize:               var(--zk-rating-icon-size);
 @ratingIconFontSize:           var(--zk-rating-icon-font-size);
@@ -795,7 +717,6 @@
 @ratingDisabled:               var(--zk-rating-disabled);
 @ratingDisabledSelected:       var(--zk-rating-disabled-selected);
 
-// goldenlayout
 @goldenLayoutBackgroundColor:  var(--zk-golden-layout-background-color);
 @goldenLayoutBorderColor:      var(--zk-golden-layout-border-color);
 @goldenLayoutHeaderColor:      var(--zk-golden-layout-header-color);
@@ -819,7 +740,6 @@
 @goldenLayoutControlLiPadding: var(--zk-golden-layout-control-li-padding);
 @goldenLayoutDropTabAfterMargin: var(--zk-golden-layout-drop-tab-after-margin);
 
-// organigram
 @organigramLine:               var(--zk-organigram-line);
 @orgnodePadding:               var(--zk-orgnode-padding);
 @orgnodeColor:                 var(--zk-orgnode-color);
@@ -832,7 +752,6 @@
 @orgnodeBorder:                var(--zk-orgnode-border);
 @orgnodeBorderRadius:          var(--zk-orgnode-border-radius);
 
-// signature
 @signatureBorderColor:         var(--zk-signature-border-color);
 @signatureBorderRadius:        var(--zk-signature-border-radius);
 @signatureToolbarRight:        var(--zk-signature-toolbar-right);
@@ -840,7 +759,6 @@
 @signatureToolbarButtonSpacing: var(--zk-signature-toolbar-button-spacing);
 @signatureToolbarButtonIconFontSize: var(--zk-signature-toolbar-button-icon-font-size);
 
-// drawer
 @drawerMaskBackgroundColor:    var(--zk-drawer-mask-background-color);
 @drawerMaskOpacity:            var(--zk-drawer-mask-opacity);
 @drawerTitleTextColor:         var(--zk-drawer-title-text-color);
@@ -854,7 +772,6 @@
 @drawerShadowColor:            var(--zk-drawer-shadow-color);
 @drawerContainerPadding:       var(--zk-drawer-container-padding);
 
-// rangeslider
 @rangesliderTrackColor:        var(--zk-rangeslider-track-color);
 @rangesliderEmptyBackgroundColor: var(--zk-rangeslider-empty-background-color);
 @rangesliderShadowColor:       var(--zk-rangeslider-shadow-color);
@@ -883,7 +800,6 @@
 @rangesliderVerticalTooltipPositionLeft: var(--zk-rangeslider-vertical-tooltip-position-left);
 @rangesliderVerticalTooltipPadding: var(--zk-rangeslider-vertical-tooltip-padding);
 
-// multislider
 @multisliderTrackColor:        var(--zk-multislider-track-color);
 @multisliderShadowColor:       var(--zk-multislider-shadow-color);
 @multisliderButtonSize:        var(--zk-multislider-button-size);
@@ -903,10 +819,8 @@
 @multisliderDisabledButtonColor: var(--zk-multislider-disabled-button-color);
 @multisliderDisabledButtonSecondaryColor: var(--zk-multislider-disabled-button-secondary-color);
 
-// inputgroup
 @inputgroupTextBackgroundColor: var(--zk-inputgroup-text-background-color);
 
-// pdfviewer
 @pdfviewerContainerBackgroundColor: var(--zk-pdfviewer-container-background-color);
 @pdfviewerSelectionBackgroundColor: var(--zk-pdfviewer-selection-background-color);
 @pdfviewerToolbarBackgroundColor: var(--zk-pdfviewer-toolbar-background-color);
@@ -925,7 +839,6 @@
 @pdfviewerToolbarSeparatorHeight: var(--zk-pdfviewer-toolbar-separator-height);
 @pdfviewerToolbarPageActiveWidth: var(--zk-pdfviewer-toolbar-page-active-width);
 
-// searchbox
 @searchboxHeight:              var(--zk-searchbox-height);
 @searchboxFontSize:            var(--zk-searchbox-font-size);
 @searchboxPadding:             var(--zk-searchbox-padding);
@@ -966,7 +879,6 @@
 @searchboxPopupItemCheckCheckedColor: var(--zk-searchbox-popup-item-check-checked-color);
 @searchboxPopupItemCheckCheckedBackgroundColor: var(--zk-searchbox-popup-item-check-checked-background-color);
 
-// stepbar
 @stepbarPadding:               var(--zk-stepbar-padding);
 @stepbarSeparatorSize:         var(--zk-stepbar-separator-size);
 @stepSize:                     var(--zk-step-size);
@@ -981,7 +893,6 @@
 @stepHoverColor:               var(--zk-step-hover-color);
 @stepClickColor:               var(--zk-step-click-color);
 
-// portalchildren
 @portalchildrenFrameBorderColor: var(--zk-portalchildren-frame-border-color);
 @portalchildrenFrameBorderRadius: var(--zk-portalchildren-frame-border-radius);
 @portalchildrenFrameBackgroundColor: var(--zk-portalchildren-frame-background-color);
@@ -1002,7 +913,6 @@
 @portalchildrenFrameDragButtonSize: var(--zk-portalchildren-frame-drag-button-size);
 @portalchildrenFrameDragButtonColor: var(--zk-portalchildren-frame-drag-button-color);
 
-// linelayout
 @linelayoutLineColor:          var(--zk-linelayout-line-color);
 @linelayoutLineWidth:          var(--zk-linelayout-line-width);
 @linelayoutCavePadding:        var(--zk-linelayout-cave-padding);
@@ -1016,7 +926,6 @@
 @linelayoutPointBackgroundColor: var(--zk-linelayout-point-background-color);
 @linelayoutPointShadow:        var(--zk-linelayout-point-shadow);
 
-// coachmark
 @coachmarkPadding:             var(--zk-coachmark-padding);
 @coachmarkPaddingLeft:         var(--zk-coachmark-padding-left);
 @coachmarkPaddingRight:        var(--zk-coachmark-padding-right);
@@ -1024,7 +933,6 @@
 @coachmarkMaskBackgroundColor: var(--zk-coachmark-mask-background-color);
 @coachmarkBackgroundColor:     var(--zk-coachmark-background-color);
 
-//cascader
 @cascaderHeight:               var(--zk-cascader-height);
 @cascaderLineHeight:           var(--zk-cascader-line-height);
 @cascaderColor:                var(--zk-cascader-color);
@@ -1049,36 +957,27 @@
 @cascaderPopupItemHoverBackgroundColor: var(--zk-cascader-popup-item-hover-background-color);
 @cascaderPopupItemSelectedColor: var(--zk-cascader-popup-item-selected-color);
 
-// cropper
 @cropperToolbarButtonFontSize: var(--zk-cropper-toolbar-button-font-size);
 @cropperToolbarButtonPadding:  var(--zk-cropper-toolbar-button-padding);
 
-// breadcrumb
 @breadcrumbSeparatorColor:     var(--zk-breadcrumb-separator-color);
 @breadcrumbEllipsisColor:      var(--zk-breadcrumb-ellipsis-color);
 
-// avatar
 @avatarColor:                  var(--zk-avatar-color);
 
-// chip
 @chipCloseOpacity:             var(--zk-chip-close-opacity);
 
-// badge
 @badgeIndicatorTextColor:      var(--zk-badge-indicator-text-color);
 @badgeIndicatorBoxShadow:      var(--zk-badge-indicator-box-shadow);
 
-// avatargroup
 @avatargroupAvatarBorderColor: var(--zk-avatargroup-avatar-border-color);
 @avatargroupOverflowBackgroundColor: var(--zk-avatargroup-overflow-background-color);
 @avatargroupOverflowColor:     var(--zk-avatargroup-overflow-color);
 @avatargroupOverflowBoxShadow: var(--zk-avatargroup-overflow-box-shadow);
 
-// confirmpopup
-// Sync to zkThemeTemplate together with confirmpopup.less and both profiles — copying only some of the four breaks the template LESS build on an undefined variable.
 @confirmpopupBackgroundColor:  var(--zk-confirmpopup-background-color);
 @confirmpopupFooterBackgroundColor: var(--zk-confirmpopup-footer-background-color);
 
-// carousel
 @carouselControlBackgroundColor: var(--zk-carousel-control-background-color);
 @carouselControlHoverBackgroundColor: var(--zk-carousel-control-hover-background-color);
 @carouselControlColor:         var(--zk-carousel-control-color);

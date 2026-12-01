@@ -1,4 +1,4 @@
-@import "~./zul/less/_zkcssvariables.less"; // css variables are loaded through this import since ZK 10.3.0
+@import "~./zul/less/_zkcssvariables.less";
 @import "~./zul/less/_header.less";
 @import "~./zul/less/_reset.less";
 @import "~./zul/less/font/_variables.less";
@@ -9,7 +9,6 @@ html, body {
 }
 e('</c:if>');
 
-// affect ZK component only
 [class^="z-"],
 [class*=" z-"],
 [class^="z-"]:after,
@@ -20,7 +19,6 @@ e('</c:if>');
 	.applyCSS3('box-sizing', 'border-box');
 }
 
-// Reset
 @{browserDefaultPrefix}input[type=number]::-webkit-inner-spin-button,
 @{browserDefaultPrefix}input[type=number]::-webkit-outer-spin-button {
     -webkit-appearance: none;
@@ -64,12 +62,10 @@ body {
 }
 e('</c:if>');
 
-//mobile
 .mobile * {
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
 
-//ZK JavaScript debug box
 .z-error {
 	display: none;
 	width: 450px;
@@ -120,7 +116,6 @@ e('</c:if>');
 	}
 }
 
-//zk.log box
 div.z-log {
 	width: 50%;
 	text-align: right;
@@ -140,8 +135,7 @@ div.z-log {
 	}
 }
 
-//General
-.noscript { //the content of noscript
+.noscript {
 	.size(100%, 100%);
 	background: #E0E1E3;
 	.opacity(0.6);
@@ -163,7 +157,6 @@ div.z-log {
 	}
 }
 
-//radio, radiogroup
 @{browserDefaultPrefix}input[type="radio"] {
 	margin: @checkboxMargin;
 	background: @inputBackgroundColor;
@@ -229,7 +222,6 @@ div.z-log {
 	}
 }
 
-//checkbox
 @{browserDefaultPrefix}input[type="checkbox"] {
 	.baseIconFont();
 	font-size: @fontSizeLarge;
@@ -285,7 +277,6 @@ div.z-log {
 	}
 }
 
-//label
 .z-label {
 	line-height: normal;
 }
@@ -396,9 +387,9 @@ div.z-log {
 	left: 0;
 	z-index: 89000;
 }
-.z-inline-block { //used with label/checkbox and others to ensure the dimension
+.z-inline-block {
 	display: inline-block;
-	vertical-align: top; //vertical-align: make it looks same in diff browsers
+	vertical-align: top;
 }
 .z-word-wrap {
 	word-wrap: break-word;
@@ -418,7 +409,7 @@ div.z-log {
 	z-index: 16800;
 }
 
-.z-temp * { //temporary
+.z-temp * {
 	font-size: 5px;
 	color: #FFFFFF;
 	text-decoration: none;
@@ -435,7 +426,6 @@ div.z-log {
 	}
 }
 
-//Fix float issue for CSS
 .z-clear {
 	font-size: 0;
 	.size(0, 0);
@@ -444,7 +434,6 @@ div.z-log {
 	clear: both;
 }
 
-//Drag-Drop
 .z-dragged {
 	color: @dragColor;
 	background: none no-repeat scroll 0 0 @dragBackgroundColor;
@@ -512,7 +501,6 @@ div.z-log {
 	}
 }
 
-// Focus Anchor
 .z-focus-a {
 	font-size: 0 !important;
 	.size(1px, 1px) !important;
@@ -536,7 +524,6 @@ div.z-log {
 	}
 }
 
-//upload button
 span.z-upload {
 	font-size: 0;
 	.displaySize(inline-block, 0, 0);
@@ -559,7 +546,6 @@ span.z-upload input {
 	overflow: hidden;
 }
 
-//fileupload dialog
 .z-fileupload-file {
 	box-sizing: content-box;
 	min-height: 16px;
@@ -596,7 +582,6 @@ span.z-upload input {
 	width: 350px;
 }
 
-//scrollbar
 .z-scrollbar {
 	display: none;
 	position: absolute;
@@ -651,7 +636,6 @@ span.z-upload input {
 		}
 	}
 
-	//vertical
 	&-vertical {
 		.size(@scrollbarSize, 100%);
 		top: 0;
@@ -695,7 +679,6 @@ span.z-upload input {
 		bottom: 0;
 	}
 
-	//horizontal
 	&-horizontal {
 		.size(100%, @scrollbarSize);
 		left: 0;

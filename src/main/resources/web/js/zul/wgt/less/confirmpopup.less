@@ -79,11 +79,11 @@
 			background-color: @buttonActiveBackgroundColor;
 		}
 	}
-	/* WCAG 2.1 SC 2.4.7 Focus Visible: surface a keyboard focus ring on
+	/* ZK-6097: WCAG 2.1 SC 2.4.7 Focus Visible: surface a keyboard focus ring on
 	   both buttons so the user can see which one Enter / Space will trigger. */
 	&-cancel:focus-visible,
 	&-ok:focus-visible {
-		// A theme may install a global `*:focus` box-shadow ring (the WCAG
+		// ZK-6097: A theme may install a global `*:focus` box-shadow ring (the WCAG
 		// palettes do); two indicators read as a double ring, so drop theirs.
 		box-shadow: none;
 		outline: 2px solid @colorPrimary;
@@ -96,8 +96,6 @@
 	&-error > &-body > &-icon   { color: @severityErrorAccentColor; }
 	&-neutral > &-body > &-icon { color: @severityNeutralAccentColor; }
 
-	/* Bootstrap-style triangular arrow drawn with two stacked CSS triangles —
-	   outer in border color, inner in background to hide the seam. */
 	&-arrow {
 		position: absolute;
 		width: @cp-arrow-size * 2;
@@ -113,10 +111,6 @@
 		border-style: solid;
 	}
 
-	/* Gap between popup box and trigger = arrow height, so the arrow tip lands
-	   exactly at the trigger edge. ZK Popup positioning adds the popup's
-	   margin-top / margin-left to the reference dim before calculating the
-	   final coordinate (see Popup._posInfo). */
 	&-placement-top    { margin-top: -@cp-arrow-size; }
 	&-placement-bottom { margin-top: @cp-arrow-size; }
 	&-placement-left   { margin-left: -@cp-arrow-size; }

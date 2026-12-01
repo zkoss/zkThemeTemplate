@@ -1,16 +1,9 @@
 @import "~./zul/less/_header.less";
 
-/* Visual language follows Ant Design Avatar.Group (https://ant.design/components/avatar):
-   overlapping stack with negative margins, a "+N" overflow avatar, and optional
-   size/shape cascade from the group element to every child avatar. */
 .z-avatargroup {
 	display: inline-flex;
 	align-items: center;
 
-	/* Each child avatar overlaps the previous one by --zk-avatargroup-overlap.
-	   Its base default belongs in the profile token file — declared here it
-	   would out-rank a :root override. Reset the first child so the group
-	   starts flush. */
 	> .z-avatar {
 		margin-left: var(--zk-avatargroup-overlap);
 		border: 2px solid @avatargroupAvatarBorderColor;
@@ -19,7 +12,6 @@
 		&:first-child { margin-left: 0; }
 	}
 
-	/* Size cascade: setting a size on the group overrides all children. */
 	&-small {
 		--zk-avatargroup-overlap: -6px;
 		> .z-avatar {
@@ -42,17 +34,11 @@
 		}
 	}
 
-	/* Shape cascade: propagate shape to children. */
 	&-circle > .z-avatar { border-radius: 50%; }
 	&-square > .z-avatar { border-radius: @baseBorderRadius; }
 
-	/* Overflow-collapsed children are hidden by attribute (set in
-	   Avatargroup.ts#_applyOverflow), never via inline style, so an author's
-	   inline `display` survives a re-accounting pass. !important so the hide
-	   still wins if the author did set an inline display. */
 	[data-ag-hidden] { display: none !important; }
 
-	/* "+N" overflow indicator — styled as a plain avatar. */
 	&-overflow {
 		background: @avatargroupOverflowBackgroundColor;
 		color: @avatargroupOverflowColor;

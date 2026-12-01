@@ -1,26 +1,20 @@
-// Profile: compact
 :root {
     --zk-base-font-size: 12px;
     --zk-base-title-font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     --zk-base-content-font-family: var(--zk-base-title-font-family);
     --zk-base-line-height: var(--zk-base-font-size);
 
-    // Component height
     --zk-base-height: 8px;
     --zk-base-icon-height: calc(var(--zk-base-height) * 2);
     --zk-base-button-height: calc(var(--zk-base-height) * 3);
     --zk-base-bar-height: calc(var(--zk-base-height) * 4);
     --zk-base-title-height: calc(var(--zk-base-height) * 5);
 
-    // Component width
     --zk-base-width: 8px;
     --zk-base-icon-width: calc(var(--zk-base-width) * 2);
     --zk-base-button-width: calc(var(--zk-base-width) * 3);
     --zk-base-bar-width: calc(var(--zk-base-width) * 4);
 
-    // -------------------------------------
-    // Component sizing
-    // -------------------------------------
     --zk-font-size-x-large: 18px;
     --zk-font-size-large: 16px;
     --zk-font-size-medium: 12px;
@@ -31,10 +25,6 @@
     --zk-border-radius-large: 6px;
     --zk-border-radius-small: 3px;
 
-    // -------------------------------------
-    // Component Basic Coloring
-    // -------------------------------------
-    // Font color
     --zk-text-color-default: rgba(0, 0, 0, 0.9);
     --zk-text-color-light: rgba(0, 0, 0, 0.57);
     --zk-text-color-lighter: rgba(0, 0, 0, 0.34);
@@ -44,34 +34,26 @@
     --zk-color-primary: #0093F9;
     --zk-color-primary-dark: #0064ED;
     --zk-color-primary-light: hsl(from var(--zk-color-primary) h s calc(l + 25));
-    --zk-color-primary-lighter: hsl(from var(--zk-color-primary) h s calc(l + 45)); // List hover Bg
+    --zk-color-primary-lighter: hsl(from var(--zk-color-primary) h s calc(l + 45));
     --zk-color-accent: #FFA516;
     --zk-color-accent2: #FF4051;
-    --zk-color-accent3: #261429; // Tooltip Bg
-    --zk-color-background-subtle: #F9FCFF; // Container Bg (Window, Panel, layout canvas)
-    --zk-color-background-base: #FFFFFF; // Default widget Bg
+    --zk-color-accent3: #261429;
+    --zk-color-background-subtle: #F9FCFF;
+    --zk-color-background-base: #FFFFFF;
     --zk-color-grey-dark: #A8A8A8;
-    --zk-color-grey-light: #D9D9D9; // Btn disabled Bg
-    --zk-color-grey-lighter: #F2F2F2; // Field disabled Bg
+    --zk-color-grey-light: #D9D9D9;
+    --zk-color-grey-lighter: #F2F2F2;
 
     --zk-base-text-color: var(--zk-text-color-default);
 
-    // Border color
     --zk-base-border-color: var(--zk-color-grey-light);
 
-    // Background color
     --zk-base-background-color: var(--zk-color-background-base);
 
-    // -------------------------------------
-    // Icon font color (used for font-awesome)
-    // -------------------------------------
     --zk-icon-color: var(--zk-text-color-light);
     --zk-icon-hover-color: var(--zk-text-color-default);
     --zk-icon-disabled-color: var(--zk-text-color-lighter);
 
-    // -------------------------------------
-    // Mesh Table (used for grid, listbox, tree, biglistbox)
-    // -------------------------------------
     --zk-mesh-auto-paging-row-height: 32px;
     --zk-mesh-auto-paging-row-padding: var(--zk-mesh-body-padding);
     --zk-mesh-auto-paging-row-line-height: var(--zk-mesh-content-line-height);
@@ -117,65 +99,51 @@
     --zk-mesh-title-focus-box-shadow: inset 0 0 0 2px var(--zk-mesh-title-focus-box-shadow-color);
     --zk-mesh-cell-focus-box-shadow: inset 0 0 0 2px var(--zk-mesh-cell-focus-box-shadow-color);
 
-    // -------------------------------------
-    // Component State
-    // -------------------------------------
-    // Active
     --zk-active-color: var(--zk-text-color-inverse);
     --zk-active-border-color: transparent;
     --zk-active-background-color: var(--zk-color-primary-dark);
     --zk-active-gradient-start: var(--zk-active-background-color);
     --zk-active-gradient-end: var(--zk-active-background-color);
 
-    // Focus
     --zk-focus-color: var(--zk-text-color-inverse);
     --zk-focus-border-color: var(--zk-color-accent);
     --zk-focus-background-color: var(--zk-color-primary);
     --zk-focus-gradient-start: var(--zk-focus-background-color);
     --zk-focus-gradient-end: var(--zk-focus-background-color);
 
-    // Hover
     --zk-hover-color: var(--zk-base-text-color);
     --zk-hover-border-color: transparent;
     --zk-hover-background-color: var(--zk-color-primary-lighter);
     --zk-hover-gradient-start: var(--zk-hover-background-color);
     --zk-hover-gradient-end: var(--zk-hover-background-color);
 
-    // Disabled
     --zk-disabled-color: var(--zk-text-color-lighter);
     --zk-disabled-background-color: var(--zk-color-grey-lighter);
     --zk-disabled-opacity: 1;
 
-    // Invalid
     --zk-invalid-border-color: var(--zk-color-accent2);
 
-    // Read-only
     --zk-readonly-border-color: var(--zk-base-border-color);
     --zk-readonly-background-color: var(--zk-color-grey-lighter);
 
-    // Selected (used on listbox, tree, comboitem)
     --zk-selected-color: var(--zk-base-text-color);
     --zk-selected-border-color: transparent;
     --zk-selected-background-color: var(--zk-color-primary-light);
 
-    // Selected Hover (used on listbox, tree, comboitem)
     --zk-selected-hover-color: var(--zk-base-text-color);
     --zk-selected-hover-border-color: transparent;
     --zk-selected-hover-background-color: var(--zk-selected-background-color);
 
-    // Selected Focus (used on listbox, tree, comboitem)
     --zk-selected-focus-color: var(--zk-base-text-color);
     --zk-selected-focus-border-color: transparent;
     --zk-selected-focus-background-color: var(--zk-selected-background-color);
 
-    // Checked (used on menuitem, listbox, tree, toolbarbutton)
     --zk-checked-icon-size: calc(var(--zk-checkbox-size) - 2px);
     --zk-checked-accent-color: var(--zk-color-primary);
     --zk-checked-border-color: var(--zk-base-border-color);
     --zk-checked-background-color: var(--zk-color-background-base);
     --zk-checked-icon-color: var(--zk-text-color-inverse);
 
-    // Container (Window, Panel)
     --zk-container-background-color: var(--zk-color-background-subtle);
     --zk-container-padding: 5px;
     --zk-container-border-color: var(--zk-color-grey-dark);
@@ -188,14 +156,11 @@
     --zk-container-button-color: var(--zk-text-color-light);
     --zk-container-button-hover-color: var(--zk-text-color-default);
     --zk-container-button-padding: 0;
-    // Panel
     --zk-panel-header-padding: 7px 5px 5px;
     --zk-panel-move-block-border-color: #B2CAD6;
-    // Window
     --zk-window-header-padding: 3px 0 5px;
     --zk-window-ghost-header-padding: 8px 5px 5px;
 
-    // Messagebox
     --zk-messagebox-padding-horizontal: 16px;
     --zk-messagebox-padding: 2px var(--zk-messagebox-padding-horizontal) 12px;
     --zk-messagebox-window-padding: var(--zk-container-padding);
@@ -207,7 +172,6 @@
     --zk-messagebox-icon-margin-left: 16px;
     --zk-messagebox-icon-size: var(--zk-base-bar-width);
 
-    // Borderlayout
     --zk-borderlayout-header-font-size: var(--zk-font-size-medium);
     --zk-borderlayout-header-height: var(--zk-base-bar-height);
     --zk-borderlayout-header-padding: 8px 4px 9px;
@@ -224,14 +188,12 @@
     --zk-borderlayout-icon-position-top: 4px;
     --zk-borderlayout-icon-position-right: 3px;
 
-    // Caption
     --zk-caption-font-size: var(--zk-font-size-medium);
     --zk-caption-elements-margin: 4px;
     --zk-caption-button-padding: var(--zk-button-padding);
     --zk-caption-image-max-size: 16px;
     --zk-caption-button-font-size: var(--zk-input-font-size);
 
-    // Groupbox
     --zk-groupbox-header-font-size: var(--zk-font-size-medium);
     --zk-groupbox-header-color: var(--zk-text-color-light);
     --zk-groupbox-content-padding: var(--zk-container-padding);
@@ -242,14 +204,12 @@
     --zk-groupbox-focus-box-shadow: 0 0 0 2px var(--zk-groupbox-focus-box-shadow-color);
     --zk-groupbox-focus-border-radius: var(--zk-base-border-radius);
 
-    // Toolbar
     --zk-toolbar-horizontal-padding: 13px;
     --zk-toolbar-padding: 4px var(--zk-toolbar-horizontal-padding);
     --zk-toolbar-buttons-spacing: 6px;
     --zk-toolbar-in-tabbox-min-height: 30px;
     --zk-toolbar-overflowpopup-button-size: var(--zk-font-size-large);
 
-    // Input (used for textbox, intbox, spinner, ...)
     --zk-input-font-size: var(--zk-font-size-medium);
     --zk-input-border-color: var(--zk-base-border-color);
     --zk-input-border-radius: var(--zk-base-border-radius);
@@ -267,7 +227,6 @@
     --zk-input-readonly-background-color: var(--zk-color-grey-lighter);
     --zk-input-line-height: 14px;
 
-    // Checkbox/Radio
     --zk-checkbox-size: 18px;
     --zk-checkbox-margin: 0 4px 2px 4px;
     --zk-checkbox-hover-border-color: var(--zk-color-primary);
@@ -282,7 +241,6 @@
     --zk-checkbox-switch-offset-bottom: -2px;
     --zk-checkbox-toggle-size: 20px;
 
-    // Button (used for button, combobutton)
     --zk-button-font-size: var(--zk-input-font-size);
     --zk-button-padding: 2px 11px;
     --zk-button-color: var(--zk-text-color-inverse);
@@ -305,7 +263,6 @@
     --zk-button-separator-border-color: var(--zk-color-primary-dark);
     --zk-button-disabled-separator-border-color: var(--zk-base-border-color);
 
-    // Toolbar button
     --zk-toolbar-button-font-size: var(--zk-font-size-medium);
     --zk-toolbar-button-padding: var(--zk-button-padding);
     --zk-toolbar-button-color: var(--zk-text-color-light);
@@ -325,15 +282,13 @@
     --zk-toolbar-button-disabled-border-color: var(--zk-button-disabled-border-color);
     --zk-toolbar-button-disabled-background-color: var(--zk-button-disabled-background-color);
 
-    // Combobutton
     --zk-combobutton-padding: 4px calc(6px + var(--zk-combobutton-button-width)) 4px 6px;
     --zk-combobutton-button-width: 26px;
     --zk-combobutton-button-icon-left: 5px;
     --zk-combobutton-toolbar-font-size: var(--zk-font-size-medium);
     --zk-combobutton-toolbar-padding: var(--zk-combobutton-padding);
 
-    // ComboInput (combobox, datebox, bandbox, timebox, spinner...)
-    --zk-combo-button-icon-size: 12px; // Spinner arrows (the other combo buttons use -large)
+    --zk-combo-button-icon-size: 12px;
     --zk-combo-button-icon-size-large: 18px;
     --zk-combo-button-padding: 2px;
     --zk-combo-button-min-width: 24px;
@@ -362,7 +317,6 @@
     --zk-comboitem-empty-height: 20px;
     --zk-comboitem-inner-font-size: var(--zk-font-size-medium);
 
-    // Timepicker
     --zk-timepicker-button-width: var(--zk-combo-button-min-width);
     --zk-timepicker-height: var(--zk-combo-input-height);
     --zk-timepicker-line-height: var(--zk-font-size-medium);
@@ -370,7 +324,6 @@
     --zk-timepicker-button-padding: 3px 0 0;
     --zk-timepicker-popup-padding: 3px;
 
-    // colorbox
     --zk-colorbox-button-font-size: var(--zk-font-size-large);
     --zk-colorbox-width: 48px;
     --zk-colorbox-height: 32px;
@@ -416,7 +369,6 @@
     --zk-paletteicon-position-left: 5px;
     --zk-pickericon-position-top-left: 30px;
 
-    // mask and loading
     --zk-mask-background-color: #E0E1E3;
     --zk-loading-background-color: var(--zk-base-background-color);
     --zk-loading-text-color: var(--zk-text-color-light);
@@ -427,7 +379,6 @@
     --zk-loading-icon-size: 20px;
     --zk-loading-icon-margin-bottom: 0;
 
-    // scrollbar
     --zk-scrollbar-size: 10px;
     --zk-scrollbar-embedded-size: 10px;
     --zk-scrollbar-bar-size: 10px;
@@ -443,7 +394,6 @@
     --zk-scrollbar-button-color: var(--zk-color-primary);
     --zk-scrollbar-button-hover-color: var(--zk-color-primary-dark);
 
-    // drag and drop
     --zk-drag-color: var(--zk-text-color-default);
     --zk-drag-background-color: var(--zk-color-background-base);
     --zk-drag-hover-background-color: var(--zk-color-primary-lighter);
@@ -458,7 +408,6 @@
     --zk-drop-icon-size: 16px;
     --zk-drop-icon-vertical-align: middle;
 
-    // splitter (hbox, vbox, borderlayout)
     --zk-splitter-size: 8px;
     --zk-splitter-border-color: var(--zk-base-border-color);
     --zk-splitter-background-color: var(--zk-color-background-subtle);
@@ -468,7 +417,6 @@
     --zk-splitter-button-text-hover-color: var(--zk-text-color-lighter);
     --zk-splitter-drag-background-color: var(--zk-color-grey-light);
 
-    // calendar
     --zk-calendar-background-color: var(--zk-color-background-base);
     --zk-calendar-today-color: var(--zk-text-color-light);
     --zk-calendar-title-color: var(--zk-base-text-color);
@@ -498,20 +446,17 @@
     --zk-calendar-left-right-position: 0;
     --zk-calendar-today-margin-top: 5px;
 
-    // fileupload
     --zk-fileupload-font-family: Arial, sans-serif;
     --zk-fileupload-background-color: #F4F8FF;
     --zk-fileupload-border-color: #99AABD;
     --zk-fileupload-color: #0F3B82;
     --zk-fileupload-cancel-color: #0366AC;
 
-    // popup
     --zk-base-popup-z-index: 88000;
     --zk-popup-padding: 4px 10px;
     --zk-popup-border-color: var(--zk-base-border-color);
     --zk-popup-background-color: var(--zk-color-background-base);
 
-    // paging
     --zk-paging-color: var(--zk-text-color-default);
     --zk-paging-height: 32px;
     --zk-paging-border-color: var(--zk-base-border-color);
@@ -535,7 +480,6 @@
     --zk-paging-input-padding: 0 8px;
     --zk-paging-os-button-padding: 4px 3px;
 
-    // slider
     --zk-slider-area-size: 6px;
     --zk-slider-background-color: var(--zk-color-grey-light);
     --zk-slider-area-background-color: var(--zk-color-primary);
@@ -545,11 +489,9 @@
     --zk-slider-button-active-background-color: var(--zk-button-active-background-color);
     --zk-slider-popup-font-size: var(--zk-font-size-medium);
 
-    // tooltip (used in slider, fisheyebar)
     --zk-tooltip-color: var(--zk-text-color-inverse);
     --zk-tooltip-background-color: var(--zk-color-accent3);
 
-    // errorbox (input constraint)
     --zk-errorbox-color: var(--zk-color-accent2);
     --zk-errorbox-border-color: transparent;
     --zk-errorbox-background-color: #FFEAEC;
@@ -558,7 +500,6 @@
     --zk-errorbox-up-icon-position-top: 13px;
     --zk-errorbox-content-padding: 5px 20px 5px 34px;
 
-    // error (ZK JavaScript debug box)
     --zk-error-padding: 12px 8px;
     --zk-error-message-content-padding: 6px 0;
     --zk-error-button-font-size: 14px;
@@ -567,7 +508,7 @@
     --zk-error-button-size: 14px;
     --zk-error-button-margin-left: 5px;
 
-    // severity (shared status palette — Ant Design)
+    // ZK-6097: severity (shared status palette — Ant Design)
     // Not WCAG AA as white-on-accent; accessible values are opt-in in zkcml's _wcag*.
     --zk-severity-info-accent-color: #1677ff;
     --zk-severity-success-accent-color: #52c41a;
@@ -590,7 +531,6 @@
     --zk-severity-error-text-color: #cf1322;
     --zk-severity-neutral-text-color: #595959;
 
-    // notification
     --zk-notification-info-color: #4AA81B;
     --zk-notification-warning-color: #E37601;
     --zk-notification-error-color: #F53142;
@@ -606,16 +546,13 @@
     --zk-notification-close-font-size: 14px;
     --zk-notification-close-icon-size: 14px;
 
-    // progressmeter
     --zk-progressmeter-border-color: var(--zk-base-border-color);
     --zk-progressmeter-background-color: var(--zk-color-primary);
 
-    // loadingbar
     --zk-loadingbar-color: var(--zk-color-primary);
     --zk-loadingbar-secondary-color: var(--zk-color-primary-light);
     --zk-loadingbar-height: 6px;
 
-    // tabbox
     --zk-tabbox-background-color: var(--zk-color-background-base);
     --zk-tabbox-icon-padding: 5px 0;
     --zk-tabbox-icon-vertical-padding: 4px 0;
@@ -645,7 +582,6 @@
     --zk-tabbox-scroll-icon-color: var(--zk-icon-color);
     --zk-tabbox-scroll-icon-hover-color: var(--zk-icon-hover-color);
 
-    // menu
     --zk-menu-background-color: var(--zk-base-background-color);
     --zk-menu-item-color: var(--zk-text-color-light);
     --zk-menu-item-background-color: var(--zk-base-background-color);
@@ -684,7 +620,6 @@
     --zk-menu-popup-item-icon-position-top: 3px;
     --zk-menu-popup-item-icon-position-left: 8px;
 
-    // navbar
     --zk-nav-image-size: 20px;
     --zk-nav-color: var(--zk-text-color-light);
     --zk-nav-hover-color: var(--zk-text-color-default);
@@ -719,7 +654,6 @@
     --zk-navitem-focus-box-shadow-color: var(--zk-color-primary);
     --zk-navitem-focus-box-shadow: 0 0 0 2px var(--zk-navitem-focus-box-shadow-color);
 
-    // chosenbox
     --zk-chosenbox-icon-size: 16px;
     --zk-chosenbox-item-size: var(--zk-font-size-medium);
     --zk-chosenbox-item-color: var(--zk-text-color-inverse);
@@ -747,7 +681,6 @@
     --zk-chosenbox-option-padding: 1px 8px;
     --zk-chosenbox-option-min-height: 16px;
 
-    // biglistbox
     --zk-biglistbox-frozen-background-color: var(--zk-color-grey-light);
     --zk-biglistbox-frozen-ghost-background-color: var(--zk-color-primary);
     --zk-biglistbox-scrollbar-border-color: var(--zk-base-border-color);
@@ -776,7 +709,6 @@
     --zk-biglistbox-wscroll-button-up-hover-position-top: 15px;
     --zk-biglistbox-wscroll-horizontal-pos-width: 119px;
 
-    // rating
     --zk-rating-icon: #4a4a4a;
     --zk-rating-icon-size: 20px;
     --zk-rating-icon-font-size: 14px;
@@ -787,7 +719,6 @@
     --zk-rating-disabled: var(--zk-color-grey-light);
     --zk-rating-disabled-selected: #b4d8ff;
 
-    // goldenlayout
     --zk-golden-layout-background-color: var(--zk-color-background-subtle);
     --zk-golden-layout-border-color: #d2d2d2;
     --zk-golden-layout-header-color: var(--zk-text-color-light);
@@ -811,7 +742,6 @@
     --zk-golden-layout-control-li-padding: 9px 11px 2px 5px;
     --zk-golden-layout-drop-tab-after-margin: -10px -12px;
 
-    // organigram
     --zk-organigram-line: 1px solid #9B9B9B;
     --zk-orgnode-padding: 4px 10px;
     --zk-orgnode-color: var(--zk-text-color-default);
@@ -824,7 +754,6 @@
     --zk-orgnode-border: 1px solid rgba(0, 0, 0, 0.15);
     --zk-orgnode-border-radius: 4px;
 
-    // signature
     --zk-signature-border-color: var(--zk-base-border-color);
     --zk-signature-border-radius: var(--zk-base-border-radius);
     --zk-signature-toolbar-right: 10px;
@@ -832,7 +761,6 @@
     --zk-signature-toolbar-button-spacing: 5px;
     --zk-signature-toolbar-button-icon-font-size: 16px;
 
-    // drawer
     --zk-drawer-mask-background-color: #000;
     --zk-drawer-mask-opacity: 0.5;
     --zk-drawer-title-text-color: var(--zk-text-color-light);
@@ -846,7 +774,6 @@
     --zk-drawer-shadow-color: rgba(0, 0, 0, 0.3);
     --zk-drawer-container-padding: 8px;
 
-    // rangeslider
     --zk-rangeslider-track-color: var(--zk-color-grey-light);
     --zk-rangeslider-empty-background-color: #FFF;
     --zk-rangeslider-shadow-color: rgba(0, 0, 0, 0.3);
@@ -875,7 +802,6 @@
     --zk-rangeslider-vertical-tooltip-position-left: 24px;
     --zk-rangeslider-vertical-tooltip-padding: 4px 2px;
 
-    // multislider
     --zk-multislider-track-color: var(--zk-color-grey-light);
     --zk-multislider-shadow-color: rgba(0, 0, 0, 0.2);
     --zk-multislider-button-size: 16px;
@@ -895,10 +821,8 @@
     --zk-multislider-disabled-button-color: hsl(from var(--zk-multislider-button-color) h s calc(l + 30));
     --zk-multislider-disabled-button-secondary-color: hsl(from var(--zk-multislider-button-secondary-color) h s calc(l + 20));
 
-    // inputgroup
     --zk-inputgroup-text-background-color: #E9ECEF;
 
-    // pdfviewer
     --zk-pdfviewer-container-background-color: gray;
     --zk-pdfviewer-selection-background-color: blue;
     --zk-pdfviewer-toolbar-background-color: var(--zk-color-background-base);
@@ -917,7 +841,6 @@
     --zk-pdfviewer-toolbar-separator-height: 18px;
     --zk-pdfviewer-toolbar-page-active-width: 37px;
 
-    // searchbox
     --zk-searchbox-height: 24px;
     --zk-searchbox-font-size: var(--zk-font-size-medium);
     --zk-searchbox-padding: 0 5px;
@@ -958,7 +881,6 @@
     --zk-searchbox-popup-item-check-checked-color: var(--zk-text-color-inverse);
     --zk-searchbox-popup-item-check-checked-background-color: var(--zk-color-primary);
 
-    // stepbar
     --zk-stepbar-padding: 8px;
     --zk-stepbar-separator-size: 4px;
     --zk-step-size: 24px;
@@ -973,7 +895,6 @@
     --zk-step-hover-color: var(--zk-color-primary-light);
     --zk-step-click-color: var(--zk-color-primary-dark);
 
-    // portalchildren
     --zk-portalchildren-frame-border-color: var(--zk-color-grey-dark);
     --zk-portalchildren-frame-border-radius: 4px;
     --zk-portalchildren-frame-background-color: var(--zk-color-background-subtle);
@@ -994,7 +915,6 @@
     --zk-portalchildren-frame-drag-button-size: var(--zk-base-icon-width);
     --zk-portalchildren-frame-drag-button-color: var(--zk-color-grey-dark);
 
-    // linelayout
     --zk-linelayout-line-color: var(--zk-color-primary);
     --zk-linelayout-line-width: 4px;
     --zk-linelayout-cave-padding: 20px;
@@ -1008,7 +928,6 @@
     --zk-linelayout-point-background-color: var(--zk-color-primary);
     --zk-linelayout-point-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
 
-    // coachmark
     --zk-coachmark-padding: 8px;
     --zk-coachmark-padding-left: 10px;
     --zk-coachmark-padding-right: 22px;
@@ -1016,7 +935,6 @@
     --zk-coachmark-mask-background-color: rgba(0, 0, 0, 0.5);
     --zk-coachmark-background-color: var(--zk-color-background-base);
 
-    // cascader
     --zk-cascader-height: 24px;
     --zk-cascader-line-height: 22px;
     --zk-cascader-color: var(--zk-text-color-default);
@@ -1041,52 +959,40 @@
     --zk-cascader-popup-item-hover-background-color: var(--zk-color-primary-lighter);
     --zk-cascader-popup-item-selected-color: var(--zk-color-primary);
 
-    // cropper
     --zk-cropper-toolbar-button-font-size: var(--zk-font-size-medium);
     --zk-cropper-toolbar-button-padding: 5px 11px;
 
-    // breadcrumb
     --zk-breadcrumb-separator-color: var(--zk-color-grey-dark);
     --zk-breadcrumb-ellipsis-color: var(--zk-color-grey-dark);
 
-    // avatar
     --zk-avatar-color: var(--zk-text-color-light);
 
-    // chip
     --zk-chip-close-opacity: 0.55;
 
-    // badge
     --zk-badge-indicator-text-color: var(--zk-text-color-inverse);
     --zk-badge-indicator-box-shadow: none;
 
-    // avatargroup
     --zk-avatargroup-avatar-border-color: #FFFFFF;
     --zk-avatargroup-overflow-background-color: #f0f0f0;
     --zk-avatargroup-overflow-color: #595959;
     --zk-avatargroup-overflow-box-shadow: none;
     --zk-avatargroup-overlap: -8px;
 
-    // caption
-
-    // confirmpopup
     --zk-confirmpopup-background-color: var(--zk-popup-background-color);
     --zk-confirmpopup-footer-background-color: rgba(0, 0, 0, 0.02);
 
-    // carousel
     --zk-carousel-control-background-color: rgba(0, 0, 0, 0.4);
     --zk-carousel-control-hover-background-color: rgba(0, 0, 0, 0.6);
     --zk-carousel-control-color: var(--zk-text-color-inverse);
     --zk-carousel-indicator-background-color: rgba(0, 0, 0, 0.5);
     --zk-carousel-indicator-border-color: rgba(255, 255, 255, 0.8);
-    // literal white, not a theme token: the active dot inverts the inactive one to keep
+    // ZK-6105: literal white, not a theme token: the active dot inverts the inactive one to keep
     // WCAG 2.1 SC 1.4.11 contrast against arbitrary slide imagery
     --zk-carousel-indicator-active-background-color: #FFFFFF;
     --zk-carousel-indicator-active-border-color: rgba(0, 0, 0, 0.5);
     --zk-carousel-label-background-color: rgba(0, 0, 0, 0.5);
     --zk-carousel-label-color: var(--zk-text-color-inverse);
 
-    // panel / window drag feedback
-    // codeeditor
     --zk-codeeditor-background: #1e1e1e;
     --zk-codeeditor-color: #d4d4d4;
     --zk-codeeditor-gutter-color: #858585;

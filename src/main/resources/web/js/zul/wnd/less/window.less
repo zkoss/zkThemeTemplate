@@ -44,7 +44,7 @@
 	&-icon {
 		font-size: @containerButtonSize;
 		color: extract(@containerButtonColors, 1);
-		// WCAG 1.4.12 Text Spacing: grow-with-floor + flex centring (see .iconBox)
+		// ZK-6084: WCAG 1.4.12 Text Spacing: grow-with-floor + flex centring (see .iconBox)
 		.iconBox(calc(@baseButtonWidth + 4px), @baseButtonHeight);
 		margin: auto 1px;
 		padding: @containerButtonPadding;

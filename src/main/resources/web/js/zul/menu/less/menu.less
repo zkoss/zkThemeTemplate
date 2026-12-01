@@ -25,7 +25,6 @@
 	list-style: none outside none;
 }
 
-// define common font property
 .z-menubar {
 	display: block;
 	border-top: 1px solid @baseBorderColor;
@@ -80,7 +79,7 @@
 
 .z-menu,
 .z-menuitem {
-	.restUl(); //avoid using none default zclass
+	.restUl();
 	&-text {
 		font-family: @baseTitleFontFamily;
 		font-size: @menuTextFontSize;
@@ -88,7 +87,6 @@
 		display: inline-block;
 		vertical-align: middle;
 
-		// align for img + text
 		img ~ & {
 			vertical-align: middle;
 		}
@@ -114,7 +112,7 @@
 		text-decoration: none;
 		white-space: nowrap;
 		min-height: @menuContentMinHeight;
-		z-index: 20; // the 20 is greater than menupopup-separator's z-index
+		z-index: 20;
 		&:hover {
 			.contentStyle(@menuItemHoverColor, @menuItemHoverBackgroundColor);
 		}
@@ -129,7 +127,6 @@
 		}
 	}
 
-	// icon sclass
 	&-content i {
 		margin-right: @menuIconMarginRight;
 		vertical-align: middle;
@@ -179,7 +176,6 @@
 	}
 }
 
-// menupopup
 .z-menupopup-shadow,
 .z-menu-palette-popup,
 .z-menu-picker-popup,
@@ -251,7 +247,7 @@
 	[class^="z-icon"] {
 		text-align: center;
 		display: inline-block;
-		min-width: @menuImageSize; // for text alignment
+		min-width: @menuImageSize;
 		margin-right: 8px;
 		line-height: normal;
 	}
@@ -262,7 +258,6 @@
 		.contentStyle(@menuPopupItemHoverColor, @menuPopupItemHoverBackgroundColor);
 	}
 }
-//define checked menuitem effect in menupopup
 .z-menuitem-checkable .z-menuitem-image {
 	border: 1px solid @checkedBorderColor;
 	.borderRadius(@baseBorderRadius);
@@ -277,7 +272,6 @@
 	}
 }
 
-//define menubar hor scroll
 .z-menubar {
 	&-scroll {
 		overflow: hidden;
@@ -321,7 +315,6 @@
 	}
 }
 
-// Icon replacement
 .z-menubar-left > i:before {
 	content: '\f104';
 }

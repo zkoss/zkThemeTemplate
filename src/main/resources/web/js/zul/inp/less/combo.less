@@ -6,7 +6,7 @@ each(@components, {
 		display: inline-block;
 		height: @comboInputHeight;
 		font-size: @inputFontSize;
-		line-height: normal; //reset for inside other component
+		line-height: normal;
 		white-space: nowrap;
 		position: relative;
 
@@ -28,19 +28,16 @@ each(@components, {
 			}
 
 			&:-moz-placeholder {
-				/* FF 4-18 */
 				color: @inputPlaceholderColor;
 				opacity: 1;
 			}
 
 			&::-moz-placeholder {
-				/* FF 19+ */
 				color: @inputPlaceholderColor;
 				opacity: 1;
 			}
 
 			&:-ms-input-placeholder {
-				/* IE 10+ */
 				color: @inputPlaceholderColor;
 			}
 		}
@@ -116,7 +113,7 @@ each(@components, {
 			border-color: @inputBorderColor;
 		}
 
-		&-button&-disabled { // buttonVisible="false"
+		&-button&-disabled {
 			display: none;
 		}
 
@@ -138,7 +135,6 @@ each(@components, {
 			background-color: @inputBackgroundColor;
 		}
 
-		// Inplace editing
 		&-inplace &-input {
 			border: 0;
 			padding: 3px;
@@ -190,7 +186,6 @@ each(@components, {
 	}
 }
 
-// separator
 .z-timebox-disabled span,
 .z-spinner-disabled span,
 .z-doublespinner-disabled span {
@@ -209,9 +204,8 @@ each(@components, {
 	&:active {
 		background: @inputBackgroundColor;
 	}
-	// separator
 	& > i {
-		z-index: 2; // greater than arrow icon
+		z-index: 2;
 	}
 	& > a {
 		// ZK-6084 (WCAG 1.4.12): flex-centre the arrow glyph so line-height
@@ -241,7 +235,6 @@ each(@components, {
 		left: 0;
 	}
 }
-// button active
 .btnActive(@parent) {
 	@selector: ~'@{parent}';
 	@{selector} {
@@ -257,7 +250,6 @@ each(@components, {
 .btnActive('.z-spinner');
 .btnActive('.z-doublespinner');
 
-// combobox emptySearchMessage
 .z-combobox-empty-search-message {
 	display: block;
 	padding: 4px 8px;
@@ -270,7 +262,6 @@ each(@components, {
 	display: none;
 }
 
-// Comboitem
 .z-comboitem,
 .z-comboitem-button {
 	font-size: @comboPopupItemSize;
@@ -285,7 +276,7 @@ each(@components, {
 	.borderRadius(@baseBorderRadius);
 }
 .z-comboitem-inner,
-.z-comboitem-content {//description
+.z-comboitem-content {
 	.iconFontStyle(@comboitemInnerFontSize, @comboPopupDescColor);
 }
 .z-comboitem,
@@ -357,7 +348,6 @@ each(@components, {
 	display: inline-block;
 }
 
-//Shadow
 .z-combobox-shadow,
 .z-bandbox-shadow,
 .z-datebox-shadow {
