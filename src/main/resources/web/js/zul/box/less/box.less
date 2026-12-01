@@ -1,6 +1,5 @@
 @import "~./zul/less/_header.less";
 
-//reset table
 .resetTable() {
 	border-spacing: 0;
 	th, td {
@@ -31,7 +30,6 @@
 	}
 }
 
-// Splitter
 tr.z-splitter-outer > td {
 	height: @splitterSize;
 	max-height: @splitterSize;
@@ -49,7 +47,7 @@ td.z-splitter-outer {
 		color: extract(@splitterButtonTextColors, 1);
 		display: inline-block;
 		position: relative;
-		vertical-align: top; //vertical-align: make it looks same in diff browsers
+		vertical-align: top;
 		cursor: pointer;
 
 		&-disabled {

@@ -10,13 +10,12 @@
 		background: @inputgroupTextBackgroundColor;
 		border: 1px solid @inputBorderColor;
 		padding: 0 12px;
-		min-height: @inputHeight; // same as .z-textbox
+		min-height: @inputHeight;
 		-ms-flex-align: center;
 		align-items: center;
 	}
 
-	// Workaround for .z-toolbarbutton (The load order of toolbar.less is after inputgroup.less)
-	> :nth-child(n) { // "> :nth-child(n)" has a higher specificity than "> *"
+	> :nth-child(n) {
 		border-radius: 0;
 	}
 
@@ -35,7 +34,7 @@
 	}
 
 	&:not(&-vertical) {
-		> :nth-child(n) { // for a higher specificity see above
+		> :nth-child(n) {
 			height: auto;
 		}
 		> :first-child {

@@ -1,6 +1,5 @@
 @import "~./zul/less/_header.less";
 
-//frozen-sticky
 .z-listheader.z-frozen-sticky,
 .z-listitem .z-listcell.z-frozen-sticky,
 .z-listgroup-inner.z-frozen-sticky {
@@ -8,7 +7,6 @@
 	z-index: 1;
 }
 
-//reset table
 .resetTable() {
 	table {
 		border-spacing: 0;
@@ -22,7 +20,6 @@
 	}
 }
 
-// checkbox style
 .checkable() {
 	.displaySize(inline-block, @meshCheckableSize, @meshCheckableSize);
 	.iconFontStyle(@checkedIconSize, @checkedAccentColor);
@@ -35,7 +32,6 @@
 	left: @listheaderCheckedPositionLeft;
 }
 
-//listbox
 .z-listbox {
 	background: @meshOuterBackgroundColor;
 	border: 1px solid @baseBorderColor;
@@ -45,14 +41,12 @@
 		box-shadow: @meshFocusBoxShadow;
 		transition: unset;
 	}
-	//listbox header
 	&-header {
 		width: 100%;
 		position: relative;
 		overflow: hidden;
 		.resetTable();
 	}
-	//listbox body
 	&-body {
 		position: relative;
 		overflow: hidden;
@@ -69,7 +63,6 @@
 		background: @meshBackgroundColor;
 		padding: @meshEmptyBodyPadding;
 	}
-	//listbox footer
 	&-footer {
 		overflow: hidden;
 		white-space: nowrap;
@@ -99,7 +92,6 @@
 		.encodeThemeURL(background-image, @loadingAnimationLoad);
 	}
 }
-//listhead
 .z-listhead {
 	th:first-child {
 		border-left: none;
@@ -208,7 +200,6 @@
 // ZK-2151: use strict selector to prevent nest problem
 //list item and cell
 .z-listitem {
-	//list cell
 	.z-listcell {
 		border-top: 1px solid @meshContentBorderColor;
 		overflow: hidden;
@@ -224,7 +215,6 @@
 			}
 		}
 	}
-	//check mark
 	&-checkable {
 		.checkable();
 		
@@ -240,7 +230,6 @@
 			cursor: default;
 		}
 	}
-	//selected list cell
 	&.z-listitem-selected {
 		> .z-listcell {
 			background: @selectedBackgroundColor;
@@ -299,15 +288,14 @@
 			color: @hoverColor;
 		}
 	}
-	//selected check mark
 	&-selected {
 		> .z-listcell > .z-listcell-content 
 			> .z-listitem-checkable .z-listitem-icon {
 			display: block;
 			cursor: pointer;
 			
-			&.z-icon-check {} //for checkbox, use font-awesome
-			&.z-icon-radio { //for radio
+			&.z-icon-check {}
+			&.z-icon-radio {
 				.size(@listboxRadioIconSize, @listboxRadioIconSize);
 				.borderRadius(50%);
 				background: @checkedAccentColor;
@@ -318,7 +306,6 @@
 			}
 		}
 	}
-	//disabled
 	&.z-listitem-disabled {
 		* {
 			color: @disabledColor !important;
@@ -332,7 +319,6 @@
 		text-decoration: none;
 	}
 }
-//Group
 .z-listgroup {
 	&-inner {
 		border-top: 1px solid @meshContentBorderColor;
@@ -354,7 +340,6 @@
 			color: @meshGroupOpenColor;
 		}
 	}
-	//check mark
 	&-checkable {
 		.checkable();
 		
@@ -363,7 +348,6 @@
 			cursor: default;
 		}
 	}
-	//selected check mark
 	&-selected &-checkable {
 		.z-listgroup-icon {
 			display: block;
@@ -386,7 +370,6 @@
 	}
 }
 
-//content
 .z-listheader-content,
 .z-listcell-content,
 .z-listgroup-content,
@@ -424,7 +407,6 @@
 	}
 }
 
-//paging
 .z-listbox-paging {
 	&-top {
 		border-bottom: 1px solid @pagingBorderColor;
@@ -443,7 +425,6 @@
 	line-height: @meshAutoPagingRowLineHeight;
 	overflow: hidden;
 }
-//column menu
 .z-listhead-menugrouping .z-menuitem-image {
 	.encodeThemeURL(background-image, '~./zul/img/grid/menu-group.png');
 }
@@ -456,12 +437,10 @@
 .z-listhead-menudescending .z-menuitem-image {
 	.encodeThemeURL(background-image, '~./zul/img/grid/menu-arrowdown.png');
 }
-//select mold
 .z-select {
 	font-family: @baseContentFontFamily;
 	font-size: @fontSizeMedium;
 }
-// hidden header
 .z-listcell-hidden-header {
 	white-space: nowrap;
 	overflow: hidden;

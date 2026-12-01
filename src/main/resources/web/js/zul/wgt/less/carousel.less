@@ -5,7 +5,7 @@
 	overflow: hidden;
 	display: inline-block;
 
-	/* The root is tabindex="0" for arrow-key nav and Space-to-pause, so it
+	/* ZK-6097: The root is tabindex="0" for arrow-key nav and Space-to-pause, so it
 	   needs its own indicator. Trap: a negative outline-offset draws nothing
 	   here — the positioned .z-carouselitem paints over the root's own outline
 	   — so the ring has to sit outside the box, on the page background. */
@@ -20,9 +20,6 @@
 		transition: transform 0.4s ease;
 		height: 100%;
 		width: 100%;
-		/* Default for horizontal: let the browser keep vertical page scroll,
-		   but reserve the horizontal axis for our swipe handler so iOS / Android
-		   don't eat the gesture. The vertical-orientation rule below flips it. */
 		touch-action: pan-y;
 	}
 
@@ -53,12 +50,7 @@
 		transition: none;
 	}
 
-	/* Only the swipeable track kills selection: a drag that becomes a text
-	   selection or a native image drag fires pointercancel, so the swipe snaps
-	   home instead of changing slide. fade / none install no drag listeners
-	   (see _syncDragListeners), so their content stays selectable. */
 	&-effect-slide > &-track {
-		// Safari still needs the prefix; the repo has no autoprefixer.
 		-webkit-user-select: none;
 		user-select: none;
 	}
@@ -74,10 +66,6 @@
 		color: @carouselControlColor;
 		border: 0;
 		font-family: @baseTitleFontFamily;
-		/* The ‹/› glyphs in the mold sit asymmetrically around the baseline,
-		   so flex centering of the line-box leaves them visually high inside
-		   the button. We zero out the glyph and draw a deterministic chevron
-		   via a rotated-border pseudo-element instead. */
 		font-size: 0;
 		cursor: pointer;
 		display: flex;
@@ -96,8 +84,6 @@
 		border-left: 2px solid currentColor;
 		border-bottom: 2px solid currentColor;
 		transform: rotate(45deg);
-		/* Optical centering: the rotated L-shape's bounding box leaves the
-		   visual ink slightly right of geometric center. */
 		margin-left: 2px;
 	}
 	&-arrow-next::before {
@@ -107,7 +93,7 @@
 		margin-right: 2px;
 	}
 	&-arrow:hover { background: @carouselControlHoverBackgroundColor; }
-	/* WCAG 2.1 SC 2.4.7 Focus Visible: keep a clearly visible indicator
+	/* ZK-6097: WCAG 2.1 SC 2.4.7 Focus Visible: keep a clearly visible indicator
 	   when the arrow receives keyboard focus. The control floats over author
 	   media, so the single-tone ring has no guaranteed contrast — back it with
 	   the base colour, which also replaces the theme's global *:focus ring. */
@@ -129,7 +115,7 @@
 		z-index: 2;
 	}
 	&-indicator {
-		/* WCAG 2.1 SC 2.5.8 Target Size (Minimum): the clickable button is a
+		/* ZK-6097: WCAG 2.1 SC 2.5.8 Target Size (Minimum): the clickable button is a
 		   24x24 hit area (the size criterion), while the visible dot stays 8px
 		   and is drawn centered by ::before. Keeps the compact dot look without
 		   an undersized touch target. */
@@ -148,14 +134,14 @@
 		width: 8px;
 		height: 8px;
 		border-radius: 50%;
-		/* WCAG 2.1 SC 1.4.11 Non-Text Contrast: indicators must stand out
+		/* ZK-6097: WCAG 2.1 SC 1.4.11 Non-Text Contrast: indicators must stand out
 		   from any slide background. Use opaque grey (≥3:1 against white)
 		   instead of translucent white which is invisible on light slides. */
 		background: @carouselIndicatorBackgroundColor;
 		border: 1px solid @carouselIndicatorBorderColor;
 	}
 	&-indicator-active::before { background: @carouselIndicatorActiveBackgroundColor; border-color: @carouselIndicatorActiveBorderColor; }
-	/* Same as the arrow: the dot sits on the slide, so the ring needs the
+	/* ZK-6097: Same as the arrow: the dot sits on the slide, so the ring needs the
 	   base-colour backing to contrast with any author media. */
 	&-indicator:focus-visible {
 		box-shadow: 0 0 0 2px @colorBackgroundBase;
@@ -163,7 +149,7 @@
 		outline-offset: 2px;
 	}
 
-	/* WCAG 2.1 SC 4.1.3: hide the live region, keep it announceable. Duplicates
+	/* ZK-6097: WCAG 2.1 SC 4.1.3: hide the live region, keep it announceable. Duplicates
 	   .sr-only on purpose — that class is theme-resolved and absent under a theme. */
 	&-status {
 		position: absolute;
@@ -178,7 +164,7 @@
 	}
 }
 
-/* WCAG 2.1 SC 2.3.3 Animation from Interactions: respect the user's
+/* ZK-6097: WCAG 2.1 SC 2.3.3 Animation from Interactions: respect the user's
    reduced-motion preference. Slide/fade transitions and active-class
    transitions are decorative — the active slide still becomes visible
    without them. */
@@ -189,10 +175,6 @@
 	}
 }
 
-/* Seamless-loop clones live inside the track alongside real items. They
-   intentionally drop the .z-carouselitem class so test selectors and the
-   active-class loop never see them, but they still need flex sizing to
-   keep the track's slot math (one viewport wide per slot) consistent. */
 .z-carousel-clone {
 	flex: 0 0 100%;
 	min-width: 100%;

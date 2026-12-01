@@ -17,7 +17,6 @@
 	}
 }
 
-// notification
 .z-notification {
 	position: absolute;
 	top: 0;
@@ -81,7 +80,7 @@
 
 .z-notification-pointer ~ .z-notification-content {
 	.displaySize(table-cell, 260px, @notificationPointerContentHeight);
-	min-height: @notificationPointerContentHeight; // fix for IE9
+	min-height: @notificationPointerContentHeight;
 	padding: @notificationPointerContentPadding;
 	vertical-align: middle;
 }
@@ -93,7 +92,6 @@
 	z-index: 100;
 }
 
-// notification arrow: base style
 .z-notification-left,
 .z-notification-right,
 .z-notification-up,
@@ -101,7 +99,6 @@
 	border: 10px solid transparent;
 }
 
-// notification arrow: info
 .z-notification-info {
 	.z-notification-icon {
 		color: @notificationInfoColor;
@@ -130,7 +127,6 @@
 	}
 }
 
-// notification arrow: warning
 .z-notification-warning {
 	.z-notification-icon {
 		color: @notificationWarningColor;
@@ -159,7 +155,6 @@
 	}
 }
 
-// notification arrow: error
 .z-notification-error {
 	.z-notification-icon {
 		color: @notificationErrorColor;
@@ -206,7 +201,6 @@
 	top: 16px;
 }
 
-// Toast
 .z-toast {
 	position: relative;
 	will-change: opacity;

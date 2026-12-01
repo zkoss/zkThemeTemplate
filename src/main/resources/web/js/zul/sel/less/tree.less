@@ -1,13 +1,11 @@
 @import "~./zul/less/_header.less";
 
-//frozen-sticky
 .z-treecol.z-frozen-sticky,
 .z-treerow .z-treecell.z-frozen-sticky {
 	position: sticky;
 	z-index: 1;
 }
 
-//reset table
 .resetTable() {
 	table {
 		border-spacing: 0;
@@ -21,7 +19,6 @@
 	}
 }
 
-//tree
 .z-tree {
 	background: @meshOuterBackgroundColor;
 	border: 1px solid @baseBorderColor;
@@ -31,14 +28,12 @@
 		box-shadow: @meshFocusBoxShadow;
 		transition: unset;
 	}
-	//tree header div
 	&-header {
 		width: 100%;
 		position: relative;
 		overflow: hidden;
 		.resetTable();
 	}
-	//tree body div
 	&-body {
 		position: relative;
 		overflow: hidden;
@@ -52,7 +47,6 @@
 		height: 1px;
 		padding: 12px 16px;
 	}
-	//tree footer div
 	&-footer {
 		overflow: hidden;
 		white-space: nowrap;
@@ -73,7 +67,6 @@
 		background: transparent no-repeat center;
 		.encodeThemeURL(background-image, @loadingAnimationLoad);
 	}
-	//tree open icon and indent space
 	&-icon,
 	&-line {
 		.displaySize(inline-block, @baseIconWidth, @baseIconHeight);
@@ -86,7 +79,6 @@
 		cursor: pointer;
 	}
 }
-//content
 .z-treecol-content,
 .z-treecell-content,
 .z-treefooter-content {
@@ -109,7 +101,6 @@
 	vertical-align: middle;
 	margin-left: 8px;
 }
-//treecols
 .z-treecols {
 	th:first-child {
 		border-left: none;
@@ -176,17 +167,15 @@
 			display: block;
 		}
 	}
-	//partial
 	&-partial {
 		> .z-treecol-icon {
 			color: @checkedAccentColor;
 			display: block;
 
-			&.z-icon-minus {} //for checkbox partial selected state, use font-awesome
+			&.z-icon-minus {}
 		}
 	}
 }
-//paging
 .z-tree-paging {
 	&-top {
 		border-bottom: 1px solid @pagingBorderColor;
@@ -208,7 +197,6 @@
 // ZK-2151: use strict selector to prevent nest problem
 //tree row and cell
 .z-treerow {
-	//tree cell
 	.z-treecell {
 		border-top: 1px solid @meshContentBorderColor;
 		overflow: hidden;
@@ -247,7 +235,6 @@
 			}
 		}
 	}
-	//check mark
 	&-checkable {
 		.displaySize(inline-block, @meshCheckableSize, @meshCheckableSize);
     	.iconFontStyle(@checkedIconSize, @checkedAccentColor);
@@ -265,7 +252,6 @@
 			cursor: default;
 		}
 	}
-	//selected tree cell
 	&.z-treerow-selected {
 		> .z-treecell {
 			background: @selectedBackgroundColor;
@@ -301,15 +287,14 @@
 			}
 		}
 	}
-	//selected check mark
 	&-selected {
 		> .z-treecell > .z-treecell-content 
 			> .z-treerow-checkable .z-treerow-icon {
 			color: @checkedAccentColor;
 			display: block;
 			
-			&.z-icon-check {} //for checkbox, use font-awesome
-			&.z-icon-radio { //for radio
+			&.z-icon-check {}
+			&.z-icon-radio {
 				.size(10px, 10px);
 				.borderRadius(50%);
 				background: @checkedAccentColor;
@@ -320,25 +305,22 @@
 			}
 		}
 	}
-	//disabled
 	&.z-treerow-disabled {
 		* {
 			color: @disabledColor !important;
 			cursor: default !important;
 		}
 	}
-	//partial
 	&-partial {
 		> .z-treecell > .z-treecell-content
 		> .z-treerow-checkable .z-treerow-icon {
 			color: @checkedAccentColor;
 			display: block;
 
-			&.z-icon-minus {} //for checkbox partial selected state, use font-awesome
+			&.z-icon-minus {}
 		}
 	}
 }
-// hidden col
 .z-treecell-hidden-col {
 	white-space: nowrap;
 	overflow: hidden;

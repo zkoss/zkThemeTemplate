@@ -1,11 +1,3 @@
-// ZK Mixins Utility
-
-// EL Function
-// --------------------------------------------
-
-//---------------------------------------------
-// web/core.dsp.tld
-//---------------------------------------------
 .encodeURL(@property, @url, @rest...) when (@property = background) {
 	e('background: url(${c:encodeURL("@{url}")}) @{rest};');
 }
@@ -18,27 +10,19 @@
 .encodeThemeURL(@property, @url, @rest...) when (@property = background-image) {
 	e('background-image: url(${c:encodeThemeURL("@{url}")});');
 }
-// only tablet.less uses this, no need render css for old IE
 .encodeURL-verGradient(@url, @start, @end) {
 	e('background:	url(${c:encodeURL("@{url}")});');
-	e('background:	url(${c:encodeURL("@{url}")}), -moz-linear-gradient(top, @{start} 0%, @{end} 100%);'); /* FF3.6+ */
-	e('background:	url(${c:encodeURL("@{url}")}), -webkit-gradient(linear, left top, left bottom, color-stop(0%, @{start}),color-stop(100%, @{end}));'); /* Chrome,Safari4+ */
-	e('background:	url(${c:encodeURL("@{url}")}), -webkit-linear-gradient(top, @{start} 0%, @{end} 100%);'); /* Chrome10+,Safari5.1+ */
-	e('background:	url(${c:encodeURL("@{url}")}), -o-linear-gradient(top, @{start} 0%, @{end} 100%);'); /* Opera 11.10+ */
-	e('background:	url(${c:encodeURL("@{url}")}), -ms-linear-gradient(top, @{start} 0%, @{end} 100%);'); /* IE10+ */
-	e('background:	url(${c:encodeURL("@{url}")}), linear-gradient(to bottom, @{start} 0%, @{end} 100%);'); /* W3C */
+	e('background:	url(${c:encodeURL("@{url}")}), -moz-linear-gradient(top, @{start} 0%, @{end} 100%);');
+	e('background:	url(${c:encodeURL("@{url}")}), -webkit-gradient(linear, left top, left bottom, color-stop(0%, @{start}),color-stop(100%, @{end}));');
+	e('background:	url(${c:encodeURL("@{url}")}), -webkit-linear-gradient(top, @{start} 0%, @{end} 100%);');
+	e('background:	url(${c:encodeURL("@{url}")}), -o-linear-gradient(top, @{start} 0%, @{end} 100%);');
+	e('background:	url(${c:encodeURL("@{url}")}), -ms-linear-gradient(top, @{start} 0%, @{end} 100%);');
+	e('background:	url(${c:encodeURL("@{url}")}), linear-gradient(to bottom, @{start} 0%, @{end} 100%);');
 }
-//---------------------------------------------
-// theme.dsp.tld
-//---------------------------------------------
-// gradient
 .gradient(@direction, @value) {
-	// can be used directly for all except old webkit
 	@valueList: ~`(function(a){return a.replace(/;/g, ',')})(@{value})`;
 	@fallbackColor: ~`(function(a){return a.split(';')[0].trim().split(/\s(\d+%)$/g)[0]})(@{value})`;
-	// for old webkit
 	@valuesWebkit: ~`(function(a){var result='';var b=a.split(';');b.forEach(function(c){var d=c.trim().split(/\s(\d+%)$/g);result+='color-stop(' + d[1] + ',' + d[0] + '),';});return result.slice(0, -1)})(@{value})`;
-	// for ie9, color stop is the same in all gradient direction, only prefix/suffix are different
 	@svgContent: ~`(function(a){var result='';var b=a.split(';');b.forEach(function(c){var d=c.trim().split(/\s(\d+%)$/g);result+='<stop offset="' + d[1] + '" stop-color="' + d[0] + '"/>';});return result})(@{value})`;
 	.gradient-ver();
 	.gradient-hor();
@@ -47,73 +31,72 @@
 	.gradient-rad();
 }
 .gradient-ver() when (@direction = 'ver') {
-	background:	@fallbackColor; /* Old browsers */
+	background:	@fallbackColor;
 	@svgPrefix: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><linearGradient id="zkie9" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="0%" y2="100%">';
 	@svgSuffix: ~'</linearGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
 	@svg: e('@{svgPrefix}@{svgContent}@{svgSuffix}');
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-linear-gradient(top, @valueList); /* FF3.6+ */
-	background:	-webkit-gradient(linear, left top, left bottom, @valuesWebkit); /* Chrome,Safari4+ */
-	background:	-webkit-linear-gradient(top, @valueList); /* Chrome10+,Safari5.1+ */
-	background:	-o-linear-gradient(top, @valueList); /* Opera 11.10+ */
-	background:	-ms-linear-gradient(top, @valueList); /* IE10+ */
-	background:	linear-gradient(to bottom, @valueList); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-linear-gradient(top, @valueList);
+	background:	-webkit-gradient(linear, left top, left bottom, @valuesWebkit);
+	background:	-webkit-linear-gradient(top, @valueList);
+	background:	-o-linear-gradient(top, @valueList);
+	background:	-ms-linear-gradient(top, @valueList);
+	background:	linear-gradient(to bottom, @valueList);
 }
 
 .gradient-hor() when (@direction = 'hor') {
-	background:	@fallbackColor; /* Old browsers */
+	background:	@fallbackColor;
 	@svgPrefix: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><linearGradient id="zkie9" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="100%" y2="0%">';
 	@svgSuffix: ~'</linearGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
 	@svg: e('@{svgPrefix}@{svgContent}@{svgSuffix}');
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-linear-gradient(left, @valueList); /* FF3.6+ */
-	background:	-webkit-gradient(linear, left top, right top, @valuesWebkit); /* Chrome,Safari4+ */
-	background:	-webkit-linear-gradient(left, @valueList); /* Chrome10+,Safari5.1+ */
-	background:	-o-linear-gradient(left, @valueList); /* Opera 11.10+ */
-	background:	-ms-linear-gradient(left, @valueList); /* IE10+ */
-	background:	linear-gradient(to right, @valueList); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-linear-gradient(left, @valueList);
+	background:	-webkit-gradient(linear, left top, right top, @valuesWebkit);
+	background:	-webkit-linear-gradient(left, @valueList);
+	background:	-o-linear-gradient(left, @valueList);
+	background:	-ms-linear-gradient(left, @valueList);
+	background:	linear-gradient(to right, @valueList);
 }
 .gradient-diagm() when (@direction = 'diag-') {
-	background:	@fallbackColor; /* Old browsers */
+	background:	@fallbackColor;
 	@svgPrefix: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><linearGradient id="zkie9" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="100%" y2="100%">';
 	@svgSuffix: ~'</linearGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
 	@svg: e('@{svgPrefix}@{svgContent}@{svgSuffix}');
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-linear-gradient(-45deg, @valueList); /* FF3.6+ */
-	background:	-webkit-gradient(linear, left top, right bottom, @valuesWebkit); /* Chrome,Safari4+ */
-	background:	-webkit-linear-gradient(-45deg, @valueList); /* Chrome10+,Safari5.1+ */
-	background:	-o-linear-gradient(-45deg, @valueList); /* Opera 11.10+ */
-	background:	-ms-linear-gradient(-45deg, @valueList); /* IE10+ */
-	background:	linear-gradient(135deg, @valueList); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-linear-gradient(-45deg, @valueList);
+	background:	-webkit-gradient(linear, left top, right bottom, @valuesWebkit);
+	background:	-webkit-linear-gradient(-45deg, @valueList);
+	background:	-o-linear-gradient(-45deg, @valueList);
+	background:	-ms-linear-gradient(-45deg, @valueList);
+	background:	linear-gradient(135deg, @valueList);
 }
 .gradient-diagp() when (@direction = 'diag+') {
-	background:	@fallbackColor; /* Old browsers */
+	background:	@fallbackColor;
 	@svgPrefix: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><linearGradient id="zkie9" gradientUnits="userSpaceOnUse" x1="0%" y1="100%" x2="100%" y2="0%">';
 	@svgSuffix: ~'</linearGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
 	@svg: e('@{svgPrefix}@{svgContent}@{svgSuffix}');
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-linear-gradient(45deg, @valueList); /* FF3.6+ */
-	background:	-webkit-gradient(linear, left bottom, right top, @valuesWebkit); /* Chrome,Safari4+ */
-	background:	-webkit-linear-gradient(45deg, @valueList); /* Chrome10+,Safari5.1+ */
-	background:	-o-linear-gradient(45deg, @valueList); /* Opera 11.10+ */
-	background:	-ms-linear-gradient(45deg, @valueList); /* IE10+ */
-	background:	linear-gradient(45deg, @valueList); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-linear-gradient(45deg, @valueList);
+	background:	-webkit-gradient(linear, left bottom, right top, @valuesWebkit);
+	background:	-webkit-linear-gradient(45deg, @valueList);
+	background:	-o-linear-gradient(45deg, @valueList);
+	background:	-ms-linear-gradient(45deg, @valueList);
+	background:	linear-gradient(45deg, @valueList);
 }
 .gradient-rad() when (@direction = 'rad') {
-	background:	@fallbackColor; /* Old browsers */
+	background:	@fallbackColor;
 	@svgPrefix: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><radialGradient id="zkie9" gradientUnits="userSpaceOnUse" cx="50%" cy="50%" r="50%">';
 	@svgSuffix: ~'</radialGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
 	@svg: e('@{svgPrefix}@{svgContent}@{svgSuffix}');
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-radial-gradient(center, ellipse cover, @valueList); /* FF3.6+ */
-	background:	-webkit-gradient(radial, center center, 0px, center center, 100%, @valuesWebkit); /* Chrome,Safari4+ */
-	background:	-webkit-radial-gradient(center, ellipse cover, @valueList); /* Chrome10+,Safari5.1+ */
-	background:	-o-radial-gradient(center, ellipse cover, @valueList); /* Opera 11.10+ */
-	background:	-ms-radial-gradient(center, ellipse cover, @valueList); /* IE10+ */
-	background:	radial-gradient(ellipse at center, @valueList); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-radial-gradient(center, ellipse cover, @valueList);
+	background:	-webkit-gradient(radial, center center, 0px, center center, 100%, @valuesWebkit);
+	background:	-webkit-radial-gradient(center, ellipse cover, @valueList);
+	background:	-o-radial-gradient(center, ellipse cover, @valueList);
+	background:	-ms-radial-gradient(center, ellipse cover, @valueList);
+	background:	radial-gradient(ellipse at center, @valueList);
 }
 
-// box layout
 .boxOrientHor() {
 	display: -webkit-box;
 	display: -moz-box;
@@ -142,7 +125,6 @@
 	-ms-box-flex: 1;
 	box-flex: 1;
 }
-// box-shadow
 .boxShadow(@value) when (isstring(@value)) {
 	-webkit-box-shadow: e(@value);
 	-moz-box-shadow: e(@value);
@@ -157,7 +139,6 @@
 	-ms-box-shadow: @value;
 	box-shadow: @value;
 }
-// border-radius
 .borderRadius(@size) when (isstring(@size)) {
 	-webkit-border-radius: e(@size);
 	-moz-border-radius: e(@size);
@@ -172,7 +153,6 @@
 	-ms-border-radius: @size;
 	border-radius: @size;
 }
-// transform
 .transform(@value) when (isstring(@value)) {
 	-webkit-transform: e(@value);
 	-moz-transform: e(@value);
@@ -187,7 +167,6 @@
 	-ms-transform: @value;
 	transform: @value
 }
-// CSS3
 .applyCSS3(@key, @value) {
 	@ekey: e(@key);
 	-webkit-@{ekey}: e(@value);
@@ -197,37 +176,33 @@
 	@{ekey}: e(@value)
 }
 
-//---------------------------------------------
-// Other helpful utilities
-//---------------------------------------------
-// gradient utility
 .horGradient(@start, @end) when (@start = @end) {
 	background: @start;
 }
 .horGradient(@start, @end) when not (@start = @end) {
-	background:	@start; /* Old browsers */
+	background:	@start;
 	@svg: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><linearGradient id="zkie9" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="100%" y2="0%"><stop stop-color="@{start}" offset="0%"/><stop stop-color="@{end}" offset="100%"/></linearGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-linear-gradient(left, @start 0%, @end 100%); /* FF3.6+ */
-	background:	-webkit-gradient(linear, left top, right top, color-stop(0%,@start), color-stop(100%, @end)); /* Chrome,Safari4+ */
-	background:	-webkit-linear-gradient(left, @start 0%, @end 100%); /* Chrome10+,Safari5.1+ */
-	background:	-o-linear-gradient(left, @start 0%, @end 100%); /* Opera 11.10+ */
-	background:	-ms-linear-gradient(left, @start 0%, @end 100%); /* IE10+ */
-	background:	linear-gradient(to right, @start 0%, @end 100%); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-linear-gradient(left, @start 0%, @end 100%);
+	background:	-webkit-gradient(linear, left top, right top, color-stop(0%,@start), color-stop(100%, @end));
+	background:	-webkit-linear-gradient(left, @start 0%, @end 100%);
+	background:	-o-linear-gradient(left, @start 0%, @end 100%);
+	background:	-ms-linear-gradient(left, @start 0%, @end 100%);
+	background:	linear-gradient(to right, @start 0%, @end 100%);
 }
 .verGradient(@start, @end) when (@start = @end) {
 	background: @start;
 }
 .verGradient(@start, @end) when not (@start = @end) {
-	background:	@start; /* Old browsers */
+	background:	@start;
 	@svg: ~'<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"><linearGradient id="zkie9" gradientUnits="userSpaceOnUse" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="@{start}" offset="0%"/><stop stop-color="@{end}" offset="100%"/></linearGradient><rect x="0" y="0" width="1" height="1" fill="url(#zkie9)" /></svg>';
-	.base64DataUriBackground(@svg); /* IE9 */
-	background:	-moz-linear-gradient(top, @start 0%, @end 100%); /* FF3.6+ */
-	background:	-webkit-gradient(linear, left top, left bottom, color-stop(0%, @start),color-stop(100%, @end)); /* Chrome,Safari4+ */
-	background:	-webkit-linear-gradient(top, @start 0%, @end 100%); /* Chrome10+,Safari5.1+ */
-	background:	-o-linear-gradient(top, @start 0%, @end 100%); /* Opera 11.10+ */
-	background:	-ms-linear-gradient(top, @start 0%, @end 100%); /* IE10+ */
-	background:	linear-gradient(to bottom, @start 0%, @end 100%); /* W3C */
+	.base64DataUriBackground(@svg);
+	background:	-moz-linear-gradient(top, @start 0%, @end 100%);
+	background:	-webkit-gradient(linear, left top, left bottom, color-stop(0%, @start),color-stop(100%, @end));
+	background:	-webkit-linear-gradient(top, @start 0%, @end 100%);
+	background:	-o-linear-gradient(top, @start 0%, @end 100%);
+	background:	-ms-linear-gradient(top, @start 0%, @end 100%);
+	background:	linear-gradient(to bottom, @start 0%, @end 100%);
 }
 .base64DataUriBackground(@svgToEncode, @type: ~"image/svg+xml") {
 	@dataUriPrefix: ~"url(data:@{type};base64,";
@@ -240,7 +215,6 @@
 	filter: progid:DXImageTransform.Microsoft.gradient(enabled=false);
 }
 
-// border-radius utility
 .topBorderRadius(@size) {
 	-webkit-border-radius: @size @size 0 0;
 	-moz-border-radius: @size @size 0 0;
@@ -270,12 +244,10 @@
 	border-radius: @size 0 0 @size;
 }
 
-// opacity utility
 .opacity(@opacity) {
 	opacity: @opacity;
 }
 
-// icon font utility
 .baseIconFont() {
 	display: inline-block;
 	font-family: ZK85Icons, FontAwesome;
@@ -285,10 +257,9 @@
 	line-height: 1;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	text-rendering: auto; // optimizelegibility throws things off #1094
+	text-rendering: auto;
 }
 
-// other utility
 .size(@width, @height) {
 	width: @width;
 	height: @height;
@@ -297,7 +268,7 @@
 	display: @display;
 	.size(@width, @height);
 }
-// WCAG 1.4.12: an icon slot that keeps its nominal size but GROWS (never clips) when the
+// ZK-6084: WCAG 1.4.12: an icon slot that keeps its nominal size but GROWS (never clips) when the
 // user raises line-height.
 .iconBox(@width, @height) {
 	display: inline-flex;

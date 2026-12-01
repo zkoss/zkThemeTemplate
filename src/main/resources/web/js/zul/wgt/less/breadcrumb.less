@@ -20,23 +20,14 @@
 		user-select: none;
 	}
 
-	/* Items/separators collapsed by `maxItems` are hidden by attribute (set in
-	   Breadcrumb.ts#_applyCollapse), never via inline style, so an author's
-	   inline `display` survives a collapse/expand cycle. !important so the hide
-	   still wins if the author did set an inline display. */
 	[data-zk-bc-hidden="true"] { display: none !important; }
 
-	/* Synthetic node injected by Breadcrumb.ts when `maxItems` collapses the
-	   middle. Mirrors `-separator` styling so the truncation reads naturally. */
 	&-ellipsis {
 		margin: 0 4px;
 		color: @breadcrumbEllipsisColor;
 		user-select: none;
 	}
 	&-ellipsis > button {
-		/* Strip native button chrome — the "…" reads as plain text to
-		   sighted users while aria-label exposes the show-more semantics
-		   to AT; native <button> still handles keyboard activation. */
 		background: none;
 		border: 0;
 		padding: 0;
@@ -45,7 +36,7 @@
 		cursor: pointer;
 	}
 	&-ellipsis > button:focus-visible {
-		// A theme may install a global `*:focus` box-shadow ring (the WCAG
+		// ZK-6097: A theme may install a global `*:focus` box-shadow ring (the WCAG
 		// palettes do); two indicators read as a double ring, so drop theirs.
 		box-shadow: none;
 		outline: 2px solid @colorPrimary;
