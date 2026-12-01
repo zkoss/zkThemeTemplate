@@ -44,7 +44,6 @@
 		cursor: default !important;
 	}
 }
-// Popup shadow
 .z-colorbox-shadow,
 .z-menu-shadow {
 	.boxShadow('0 3px 6px 0 rgba(0,0,0,0.16), 0 2px 4px 0 rgba(0,0,0,0.24)');
@@ -61,7 +60,6 @@
 	background-color: @popupBackgroundColor;
 }
 
-// Colorpicker
 .z-colorpicker {
 	.size(@colorpickerWidth, @colorpickerHeight);
 	position: relative;
@@ -203,7 +201,6 @@
 		width: @colorpickerButtonWidth;
 	}
 
-	// old theme compatible
 	&-r, &-g, &-b,
 	&-h, &-s, &-v {
 		display: inline;
@@ -214,7 +211,6 @@
 		display: none;
 	}
 }
-// Color Palette
 .z-colorpalette {
 	.size(@colorpaletteWidth, @colorpaletteHeight);
 	padding: @colorpickerPadding;
@@ -290,7 +286,7 @@
 	top: @colorboxIconButtonPositionTop;
 	&:before {
 		.baseIconFont();
-		content: '\e902'; // ZK85Icons: icon-color-grid
+		content: '\e902';
 	}
 }
 .z-colorbox-pickericon,
@@ -299,13 +295,12 @@
 	top: @colorboxIconButtonPositionTop;
 	&:before {
 		.baseIconFont();
-		content: '\e900'; // ZK85Icons: icon-color-wheel
+		content: '\e900';
 	}
 }
 
 .z-colorpalette-popup .z-colorbox-paletteicon,
 .z-colorpalette-popup .z-menu-paletteicon {
-	// copied form toolbar.less: z-toolbarbutton-checked
 	color: @toolbarButtonCheckedColor;
 	background-color: @toolbarButtonCheckedBackgroundColor;
 }
@@ -314,7 +309,6 @@
 	color: @toolbarButtonCheckedColor;
 	background-color: @toolbarButtonCheckedBackgroundColor;
 }
-// Menu color block
 .z-menu-image.z-colorbox-color {
 	border-radius: 2px;
 	border: 1px solid @baseBorderColor;

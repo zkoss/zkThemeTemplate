@@ -12,13 +12,13 @@
 
 Copyright (C) 2026 Potix Corporation. All Rights Reserved.
 */
-// WCAG 1.4.13 Hoverable - the tooltip sits clear of the knob, so a pointer moving towards it
+// ZK-6084: WCAG 1.4.13 Hoverable - the tooltip sits clear of the knob, so a pointer moving towards it
 // loses :hover in the gap. A transparent bridge keeps the two hit areas continuous.
 .z-sliderbuttons-button:hover .z-sliderbuttons-tooltip::after {
 	content: '';
 	position: absolute;
 }
-// Derived from the tooltip's own offset, so a theme that moves it further out still reaches.
+// ZK-6084: Derived from the tooltip's own offset, so a theme that moves it further out still reaches.
 // Overshooting into the knob is harmless: the bridge's hit target is the tooltip itself.
 .z-rangeslider-horizontal,
 .z-multislider-horizontal {

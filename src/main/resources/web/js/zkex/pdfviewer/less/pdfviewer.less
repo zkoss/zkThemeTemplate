@@ -5,24 +5,22 @@
 	display: flex;
 	flex-direction: column;
 
-	// Safari fullscreen workaround
 	&:-webkit-full-screen {
 		width: 100% !important;
 		height: 100% !important;
 	}
-	// IE fullscreen workaround
 	&:-ms-fullscreen {
 		width: 100% !important;
 		height: 100% !important;
 	}
 	&:fullscreen &-toolbar-fullscreen > i::before {
-		content: '\f066'; // fa-icon-compress
+		content: '\f066';
 	}
 	&:-webkit-full-screen &-toolbar-fullscreen > i::before {
-		content: '\f066'; // fa-icon-compress
+		content: '\f066';
 	}
 	&:-ms-fullscreen &-toolbar-fullscreen > i::before {
-		content: '\f066'; // fa-icon-compress
+		content: '\f066';
 	}
 
 	&:hover &-toolbar {
@@ -155,7 +153,6 @@
 			margin-left: @pdfviewerToolbarMargins;
 
 			&:focus {
-				// ZK input:hover style workaround
 				-moz-appearance: textfield;
 				-webkit-appearance: textfield;
 			}
