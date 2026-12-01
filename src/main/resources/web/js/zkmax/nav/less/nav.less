@@ -13,7 +13,6 @@
 	}
 }
 
-// Navbar
 .z-navbar {
 	display: block;
 	position: relative;
@@ -25,9 +24,8 @@
 		background: @navBackgroundColor;
 		.restUl();
 	}
-	// overall style
-	> ul { //first level
-		ul { //second level
+	> ul {
+		ul {
 			display: none;
 			width: auto;
 
@@ -44,7 +42,6 @@
 		}
 	}
 	.itemSelected(@navSelectedColor, @navSelectedBackgroundColor);
-	// horizontal style
 	&-horizontal {
 		padding: @navbarHorizontalPadding;
 		li {
@@ -54,8 +51,8 @@
 			min-width: 182px;
 			vertical-align: middle;
 		}
-		> ul { //topmost level
-			ul { //second level
+		> ul {
+			ul {
 				position: absolute;
 				left: 0;
 				margin-top: 5px;
@@ -70,7 +67,7 @@
 			min-width: 1px;
 			width: 1px;
 			line-height: @navbarHorizontalLineHeight;
-			vertical-align: top; //for collapsed navbar
+			vertical-align: top;
 			position: relative;
 			border-left: 1px solid @navBorderColor;
 			margin: 0 6px;
@@ -79,9 +76,8 @@
 			border-bottom: 2px solid @colorPrimary;
 		}
 	}
-	// vertical style
 	&-vertical {
-		> ul { //topmost level
+		> ul {
 			> li:first-child a {
 				border-top-width: 1px;
 			}
@@ -92,7 +88,6 @@
 	}
 }
 
-// Nav and Navitem
 .z-nav,
 .z-navitem {
 	&-content {
@@ -155,9 +150,8 @@
 	}
 }
 
-// Collapsed
 .z-navbar-collapsed {
-	> ul { //topmost level
+	> ul {
 		> .z-nav > .z-nav-content ,
 		> .z-navitem > .z-navitem-content {
 			border-width: 0;
@@ -192,7 +186,7 @@
 	}
 }
 .z-navbar-horizontal.z-navbar-collapsed {
-	> ul { //topmost level
+	> ul {
 		> .z-nav,
 		> .z-navitem {
 			min-width: @navCollapsedWidth;
@@ -200,7 +194,7 @@
 	}
 }
 .z-navbar-vertical.z-navbar-collapsed {
-	> ul { //topmost level
+	> ul {
 		min-width: @navCollapsedWidth;
 		display: inline-block;
 	}
@@ -230,7 +224,6 @@
 
 	& + .z-nav-popup {
 		.bottomBorderRadius(@baseBorderRadius);
-		// Prevent top shadow
 		.boxShadow('0 -3px 0 0 @{navPopupBackgroundColor}, 0 3px 6px 0 rgba(0,0,0,0.16), 0 2px 4px 0 rgba(0,0,0,0.24)');
 	}
 }
@@ -299,7 +292,7 @@
 		}
 	}
 	
-	ul { //third level
+	ul {
 		display: none;
 		position: relative;
 		.restUl();

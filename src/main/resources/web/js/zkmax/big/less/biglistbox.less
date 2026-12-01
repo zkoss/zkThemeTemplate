@@ -32,7 +32,6 @@
 		line-height: 0;
 		overflow: hidden;
 	}
-	//head
 	&-head-outer {
 		overflow: hidden;
 	}
@@ -71,7 +70,6 @@
 	&-header-leftmost {
 		border-left: none;
 	}
-	//body
 	&-body-outer {
 		overflow: hidden;
 	}
@@ -84,7 +82,6 @@
 		float: left;
 		.resetTable();
 		
-		//body content
 		td {
 			.fontStyle(@baseContentFontFamily, @fontSizeMedium, normal, @baseTextColor);
 			padding: 12px 16px;
@@ -117,11 +114,9 @@
 			}
 		}
 	}
-	//odd rows
 	&-odd {
 		background: @meshStripeBackgroundColor;
 	}
-	//sort
 	&-sort {
 		cursor: pointer;
 	}
@@ -131,10 +126,9 @@
 		top: -7px;
 		left: 50%;
 	}
-	&-hover { //sortable header hover status
+	&-hover {
 		position: relative;
 	}
-	//frozen
 	&-head-shim,
 	&-body-shim {
 		.size(3px, 1px);
@@ -179,9 +173,7 @@
             border: 1px solid @biglistboxScrollBarActiveBorderColor;
 		}
 	}
-	//WScroll bar
 	&-wscroll {
-		// vertical
 		&-vertical {
 			.size(@biglistboxSize, 100%);
 			position: absolute;
@@ -296,7 +288,6 @@
 				z-index: 20;
 			}
 		}
-		// horizontal
 		&-horizontal {
 			.size(100%, @biglistboxSize);
 			position: absolute;
@@ -406,7 +397,6 @@
 		}
 		&-vertical,
 		&-horizontal {
-			// Disabled button style
 			.disabledStyle() {
 				color: @disabledColor;
 				background: @disabledBackgroundColor;
