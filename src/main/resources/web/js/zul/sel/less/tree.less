@@ -143,7 +143,9 @@
 		}
 	}
 	&-sizing,
-	&-sizing .z-treecol-content {
+	&-sizing .z-treecol-content,
+	&-sizing .z-treecol-checkable,
+	&-sizing .z-treecol-checkable .z-treecol-icon {
 		cursor: col-resize;
 	}
 	&-checkable {
@@ -154,6 +156,7 @@
 		vertical-align: text-top;
 		margin-right: 8px;
 		.borderRadius(@baseBorderRadius);
+		cursor: pointer;
 
 		&:focus-visible {
 			box-shadow: @meshTitleFocusBoxShadow;
@@ -161,7 +164,7 @@
 		}
 		.z-treecol-icon {
 			display: none;
-			cursor: default;
+			cursor: pointer;
 		}
 		&.z-treecol-checked .z-treecol-icon {
 			display: block;
@@ -249,7 +252,7 @@
 		}
 		.z-treerow-icon {
 			display: none;
-			cursor: default;
+			cursor: pointer;
 		}
 	}
 	&.z-treerow-selected {
