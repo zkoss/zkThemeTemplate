@@ -158,6 +158,7 @@
 	}
 	&-checkable {
 		.checkable();
+		cursor: pointer;
 		
 		&:focus-visible {
 			box-shadow: @meshTitleFocusBoxShadow;
@@ -165,7 +166,7 @@
 		}
 		.z-listheader-icon {
 			display: none;
-			cursor: default;
+			cursor: pointer;
 		}
 		&.z-listheader-checked .z-listheader-icon {
 			display: block;
@@ -188,7 +189,9 @@
 
 	&-sizing,
 	&-sizing .z-listheader-button,
-	&-sizing.z-listheader-sort .z-listheader-content {
+	&-sizing.z-listheader-sort .z-listheader-content,
+	&-sizing .z-listheader-checkable,
+	&-sizing .z-listheader-checkable .z-listheader-icon {
 		cursor: col-resize;
 	}
 }
