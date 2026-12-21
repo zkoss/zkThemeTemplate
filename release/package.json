@@ -1,0 +1,10 @@
+{
+  "name": "zk-theme-release",
+  "version": "0.0.1",
+  "description": "ZK iceblue theme release build",
+  "author": "Potix",
+  "private": true,
+  "devDependencies": {
+    "zkless-engine": "^1.1.13"
+  }
+}

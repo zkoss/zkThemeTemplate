@@ -1,0 +1,67 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>org.zkoss.theme</groupId>
+	<artifactId>${theme.name}</artifactId>
+	<version>${project.version}</version>
+	<properties>
+		<zk.version>${zk.version}</zk.version>
+	</properties>
+	<packaging>jar</packaging>
+	<name>ZK ${theme.display} Theme</name>
+	<url>https://www.zkoss.org</url>
+	<description>ZK ${theme.display} Theme</description>
+	<licenses>
+		<license>
+			<name>GNU LESSER GENERAL PUBLIC LICENSE, Version 2.1</name>
+			<url>https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html</url>
+			<distribution>repo</distribution>
+		</license>
+	</licenses>
+	<scm>
+		<url>https://mavensync.zkoss.org/maven2/</url>
+	</scm>
+	<developers>
+		<developer>
+			<id>zkteam</id>
+			<name>ZK Team</name>
+			<email>info@zkoss.org</email>
+			<url>https://www.zkoss.org</url>
+			<organization>Potix</organization>
+			<organizationUrl>https://www.zkoss.org</organizationUrl>
+			<roles>
+				<role>architect</role>
+				<role>developer</role>
+			</roles>
+			<timezone>8</timezone>
+			<properties>
+				<picUrl>https://www.zkoss.org</picUrl>
+			</properties>
+		</developer>
+	</developers>
+	<repositories>
+		<repository>
+			<id>ZK CE</id>
+			<name>ZK CE Repository</name>
+			<url>https://mavensync.zkoss.org/maven2/</url>
+		</repository>
+		<repository>
+			<id>ZK PE EE Evaluation</id>
+			<url>https://mavensync.zkoss.org/eval/</url>
+		</repository>
+	</repositories>
+	<dependencies>
+		<dependency>
+			<groupId>org.zkoss.zk</groupId>
+			<artifactId>zul</artifactId>
+			<version>${zk.version}</version>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.zkoss.zk</groupId>
+			<artifactId>zkmax</artifactId>
+			<version>${zk.version}</version>
+			<optional>true</optional>
+		</dependency>
+	</dependencies>
+</project>

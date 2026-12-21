@@ -50,20 +50,9 @@ The suggested steps:
 ```
 3. now the theme uses the compact profile.
 
-## Switch to a theme of [Theme Pack](https://www.zkoss.org/zkthemepackdemo/)
-The [theme pack](https://www.zkoss.org/zkthemepackdemo/) contains extra 23 themes, you can choose one theme that is closer to your target theme as a base theme and start to customize it. So that it can save some efforts for you.
-(**Notice**: you need to purchase ZK EE or theme pack to access the theme pack source code.)
+## Start from a Theme Pack theme
 
-1. Download Theme Pack source jar at [the premium repository](https://maven.zkoss.org/repo/zk/ee/org/zkoss/themepack/): [THEME_NAME]-[VERSION]-sources.jar
-2. Get theme color palette less at `source.jar/palettes/*.less`
-2. Copy the theme less to `zkThemeTemplate/src/main/resources/web/zul/less/colors`. <br/>
-For example, `montana.less`
-3. prepend `_` at the file name <br/>
-For example, `_montana.less`
-4. Specify the theme name at `src/main/resources/web/zul/less/_zkvariables.less`
-```less
-@themePalette:                 "montana";
-```
+From ZK 11 the Theme Pack themes are part of ZK EE (zkmax); there is no separate Theme Pack download. Select one with the library property `org.zkoss.theme.preferred`, for example `amber`. It needs the `org.zkoss.theme:iceblue` jar of the same ZK version on the class path, or `iceblue_c` for a compact variant such as `amber_c`. Each of them is IceBlue plus one stylesheet, `web/zkmax/css/themepack/<name>.css.dsp` in the zkmax jar. To start a custom theme from one, set the `--zk-*` CSS variables of that stylesheet in your own theme. Some stylesheets hold a few rules after the variables; take them over too: the dark themes (such as `amber`) use the dark loading and slider images, which this template sets with `@loadingAnimationDefer`, `@loadingAnimationLoad` and `@sliderTicks`, and the WCAG themes add focus rings and stop the animated images.
 
 ## Add New .less
 We suggest you customize a theme by overriding existing variables instead of modifying the variable value directly. So that you can easily merge the future changes from the original repository and easily differentiate the customized style and default styles. The steps are:
