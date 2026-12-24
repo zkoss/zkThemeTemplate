@@ -10,8 +10,8 @@ do not use it, and it needs no checkout of any other ZK repository.
 ./build.sh      # add -c for `mvn clean` first
 ```
 Prerequisites: JDK 17, Maven 3, Node.js >= 16 (`npm ci` runs on the first build and needs npm 7 or later),
-`git` (the SBOM dates the copy of HTML5 Boilerplate by this repository's history, so build from a clone, not
-from an archive), and network access to the ZK repositories and Maven Central.
+`git` (the SBOM dates the copies of ColorPicker and HTML5 Boilerplate by this repository's history, so build
+from a clone, not from an archive), and network access to the ZK repositories and Maven Central.
 
 ### Output
 In `target/`, for each theme `<theme>`: `<theme>-<version>.jar`, `<theme>-<version>-bundle.jar`

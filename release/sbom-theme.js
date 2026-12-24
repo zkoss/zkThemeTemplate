@@ -9,13 +9,17 @@ const potix = {name: 'Potix Corporation', url: ['https://www.zkoss.org']};
 const cml = 'LicenseRef-Potix-ZK-Open-Source-License-Agreement OR LicenseRef-Potix-ZK-Commercial-License-Agreement';
 // the ZK modules a theme depends on, optionally: the application it goes into already has them, and their own SBOMs list what they depend on
 const zkLicences = {zul: () => 'LGPL-2.1-only', zkmax: v => v.endsWith('-Eval') ? 'LicenseRef-Potix-ZK-Trial-License-Agreement' : cml};
-const vendored = [ // upstream: the version it was taken from; when unknown, the date of Potix's last commit to `file` in this repository
+const vendored = [ // upstream: the version it was taken from; when unknown, the date of Potix's last commit to `file` in this repository; adapted: false for an unmodified copy
 	{name: '@fortawesome/fontawesome-free', upstream: '6.4.2', licence: 'CC-BY-4.0 AND OFL-1.1 AND MIT',
 		creator: {name: 'Fonticons, Inc.', url: ['https://fontawesome.com']}},
+	{name: 'colorpicker', upstream: null, file: 'src/main/resources/web/zkex/img/colorbox/colorpicker_select.gif', purl: 'pkg:generic/eyecon.ro/colorpicker', adapted: false, licence: 'MIT',
+		creator: {name: 'Stefan Petre', url: ['http://www.eyecon.ro/colorpicker/']}},
 	{name: 'golden-layout', upstream: '1.5.8', licence: 'MIT', creator: {name: 'deepstream.io', url: ['https://golden-layout.com']}},
 	{name: 'html5-boilerplate', upstream: null, file: 'src/main/resources/web/zul/less/_reset.less', licence: 'MIT', creator: {name: 'HTML5 Boilerplate', url: ['https://html5boilerplate.com']}},
+	{name: 'jquery-jcrop', upstream: '0.9.15', licence: 'MIT', creator: {name: 'Tapmodo Interactive LLC', url: ['https://github.com/tapmodo/Jcrop']}},
 	{name: 'normalize.css', upstream: '8.0.1', licence: 'MIT',
 		creator: {name: 'Nicolas Gallagher and Jonathan Neal', url: ['https://github.com/necolas/normalize.css']}},
+	{name: 'pdf.js', upstream: '2.1.266', purl: 'pkg:github/mozilla/pdf.js', licence: 'Apache-2.0', creator: {name: 'Mozilla Foundation', url: ['https://github.com/mozilla/pdf.js']}},
 	{name: 'trumbowyg', upstream: '2.31.0', licence: 'MIT', creator: {name: 'Alexandre Demode', url: ['https://alex-d.github.io/Trumbowyg/']}},
 	{name: 'trumbowyg', upstream: '2.7.2', licence: 'MIT', creator: {name: 'Alexandre Demode', url: ['https://alex-d.github.io/Trumbowyg/']}},
 ];
@@ -55,18 +59,19 @@ bom.components.forEach(c => {
 	addHash(c, c.hashes);
 });
 
-const purl = v => `pkg:npm/${v.name.replace('@', '%40')}` + (v.upstream ? `@${v.upstream}` : '');
+const purl = v => v.purl || `pkg:npm/${v.name.replace('@', '%40')}` + (v.upstream ? `@${v.upstream}` : '');
 const repo = path.join(__dirname, '..');
 const lastCommit = file => execFileSync('git', ['-C', repo, 'log', '-1', '--format=%ad', '--date=iso-strict', '--', file], {encoding: 'utf8'}).trim()
 	|| fail(`${file} has no commit to date the copy by`);
+const maker = v => v.adapted === false ? v.creator : potix;
 const components = vendored.map(v => ({
-	type: 'library', 'bom-ref': purl(v), supplier: potix, manufacturer: potix, name: v.name, version: v.upstream || lastCommit(v.file), purl: purl(v),
+	type: 'library', 'bom-ref': purl(v), supplier: maker(v), manufacturer: maker(v), name: v.name, version: v.upstream || lastCommit(v.file), purl: purl(v),
 	licenses: [{expression: v.licence, acknowledgement: 'concluded'}],
-	pedigree: {
+	...(v.adapted !== false && {pedigree: {
 		ancestors: [{type: 'library', name: v.name, ...(v.upstream && {version: v.upstream}), purl: purl(v), supplier: v.creator}],
 		patches: [{type: 'unofficial'}],
 		notes: 'Copy compiled into the theme and adapted for it, maintained by Potix' + (v.upstream ? '; keeps the upstream version so advisories still match' : ''),
-	},
+	}}),
 	properties: props(null, false, false),
 }));
 bom.components = bom.components.concat(components);
